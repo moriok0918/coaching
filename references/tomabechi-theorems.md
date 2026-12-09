@@ -54,7 +54,9 @@
 - **定理19：苫米地自由意思定理**
     - 定義：
 
-      $$\mathcal{F}_i(\alpha) := \sup_{d,\pi} I(G_d;Y_d^\pi|X_d)$$
+$$
+\mathcal{F}_i(\alpha) := \sup_{d,\pi} I(G_d;Y_d^\pi|X_d)
+$$
     - 結論： $\alpha \preceq \beta \Rightarrow \mathcal{F}_i(\alpha) \le \mathcal{F}_i(\beta)$、 $\mathcal{F}_i(0)=\min$、 $\mathcal{F}_i(\top)=\max$。正規化 $f_i(\alpha) = [\mathcal{F}_i(\alpha)-\mathcal{F}_i(0)]/[\mathcal{F}_i(\top)-\mathcal{F}_i(0)]$ で $f_i(0)=0$、 $f_i(\top)=1$。決定論的単射方策で $I(G;Y|X)=H(G|X)$ を達成でき、ランダム性は不要。
 - **定理20：苫米地象徴臨場感方向性定理**
     - 条件20.A、20.Bのもとで $\dot{D} \le -c \Vert\nabla D\Vert_M^2 < 0$、 $\langle \dot{x}, du_\sigma \rangle_{M^{-1}} = -\dot{D} > 0$。さらにPL型境界で $D(t) \le D(0)e^{-2\mu c t}$、 $dist(x(t), Z_{u_\sigma}) \to 0$。これは部分情報内の特定LUBへの方向であり、方向の正しさの証明ではない。
@@ -64,18 +66,24 @@
 - **定理21：苫米地包摂半順序臨場感方向性定理**
     - 定義：
 
-      $$\tilde{V}_{\mu,p} := V_0 - \kappa p S_{\mu i}$$
+$$
+\tilde{V}_{\mu,p} := V_0 - \kappa p S_{\mu i}
+$$
 
-      $p_{crit} := (1/\kappa m)\max\lbrace\beta, B/r\rbrace$
+$p_{crit} := (1/\kappa m)\max\lbrace\beta, B/r\rbrace$
     - 結論： $p > p_{crit}$ なら $\tilde{V}_{\mu,p}$ は $U_b$ 内部に一意の最小点 $x_b^{\ast}$ を持ち、 $\Vert x_b^{\ast} - x_b\Vert \le B/c$、 $c = \kappa p m - \beta > 0$、閉ループは $x_b^{\ast}$ へ指数収束する。
 - **定理22：苫米地高高度LUB臨場感定理**
     - 更新： $u_{n+1} = u_n \lor v_{n+1} \Rightarrow u_n \prec u_{n+1}$、段階ごとに指数安定。
 
-      $$\mathcal{F}_i(u_n) \le \mathcal{F}_i(u_{n+1})$$
+$$
+\mathcal{F}_i(u_n) \le \mathcal{F}_i(u_{n+1})
+$$
 
-      $$u_\infty = \lor u_n \preceq \top$$
+$$
+u_\infty = \lor u_n \preceq \top
+$$
 
-      消去ではなく包摂による上昇である。
+消去ではなく包摂による上昇である。
 - **定理23：諸行無常定理**
     - 条件23-A：持続的厳密散逸 $\int_{t_1}^{t_2} \Pi_{gen} ds > 0$
     - 結論：任意の $t_1 < t_2$ について完全状態 $z(t_2) \ne z(t_1)$。条件23-Bのもとで $TCZ_{n+1}^{cl} \ne TCZ_n^{cl}$。有限段で固定しない。
@@ -88,7 +96,9 @@
 - **定理26：涅槃寂静定理**
     - 定義：
 
-      $$\mathcal{N}_\top(T) = \mathcal{B}_{alive} \cap \lbrace x | J_{\top,\rho}^{\ast}(x,T) = 0\rbrace$$
+$$
+\mathcal{N}_\top(T) = \mathcal{B}_{alive} \cap \lbrace x | J_{\top,\rho}^{\ast}(x,T) = 0\rbrace
+$$
     - 結論：
 
       $$W_\top(x(t),t) \le W_\top(x(T),T)e^{-\lambda(t-T)} \Rightarrow dist(x(t), \mathcal{N}_\top(t)) \to 0$$
@@ -109,9 +119,11 @@
 
       $$\mathfrak{D}_{<\top} \cap Nir(T) = \emptyset$$
 
-      $$(a,x) \in \mathfrak{D}_{<\top} \Rightarrow J_{a,\rho}^{\ast} > 0$$
+$$
+(a,x) \in \mathfrak{D}_{<\top} \Rightarrow J_{a,\rho}^{\ast} > 0
+$$
 
-      $(\top,x) \in Nir(T) \Rightarrow J_{\top,\rho}^{\ast} = 0$、 $PZS(a,x,T) \iff [a=\top \land x \in \mathcal{N}_\top(T)]$、 $\lnot Atman(d_N, \top)$。一切皆苦と涅槃寂静は排他的な型付き領域を支配する。
+$(\top,x) \in Nir(T) \Rightarrow J_{\top,\rho}^{\ast} = 0$、 $PZS(a,x,T) \iff [a=\top \land x \in \mathcal{N}_\top(T)]$、 $\lnot Atman(d_N, \top)$。一切皆苦と涅槃寂静は排他的な型付き領域を支配する。
 - **定理29：形式法体系無自性・不完備定理**
     - 条件29-A（有効性、算術的強さ、健全性）を満たす $\mathbb{T}_h$ について、真で決定不能な文 $G_h$ が存在する。
 
@@ -129,13 +141,19 @@
 - **定理30：エントロピー交換自我構成定理**
     - 条件30-Aから30-Cのもとで、空でない内省文字列 $m$ は一意の固定点 $S_m^{\ast}$ を選び、 $d_{SC}(G_m^n S_0, S_m^{\ast}) \le (q_F q_m)^n d_{SC}(S_0, S_m^{\ast})$。
 
-      $$\mathfrak{E}_i[m] := (S_m^{\ast}, M(S_m^{\ast}), \pi_{c,m}^{(\ell),\ast})$$
+$$
+\mathfrak{E}_i[m] := (S_m^{\ast}, M(S_m^{\ast}), \pi_{c,m}^{(\ell),\ast})
+$$
 
-      が言語・履歴相対的Ego配置になる。
+が言語・履歴相対的Ego配置になる。
 
-      $$\Delta \mathcal{H}_{ego} = -\sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) \le 0$$
+$$
+\Delta \mathcal{H}_{ego} = -\sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) \le 0
+$$
 
-      $$\Delta S_{phys} = \sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) + \int\quad  \Pi \ge 0$$
+$$
+\Delta S_{phys} = \sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) + \int\quad  \Pi \ge 0
+$$
 - **定理31：内省言語閉包・低抽象度六道輪廻定理／数理言語罠定理**
     - 条件31-Aから31-Cのもとで、 $x(t) \in K_{\bar{a}}$（ $\forall t \ge 0$）、 $d(x(t),C_\ell) \le \sqrt{c_2/c_1} e^{-\lambda t} d(x_0,C_\ell)$。高抽象度目標集合 $H$ について $d(x(t),H) \ge \delta_H$。さらに条件31-D（6分割が空でないBorel集合で、粗視化過程が時間均一既約Markov連鎖）のもとで、 $Pr(Z_n = r \text{ i.o.}) = 1$、頻度 $\to \mu_r > 0$。数6自体に数学的内容はない。
 - **定理32：未来TCZホメオスタシス絶対他力定理**
