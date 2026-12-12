@@ -5,13 +5,14 @@
     - 条件：反復ホライズン実装で、残差 $\Phi_1$ について降下条件と誤差境界を別に仮定する。arg min の存在や有限地平最適性だけからは収束は出ない。
 - **定理2：共有TCZ収束定理**
     - 中心式： $\pi_i = \arg\min_{u_i} \int\; (V_{0,i} + \sum_j \gamma_{ij} S_{ij}) ds \Rightarrow dist(\mathbf{x}(t), TCZ_{shared,cl}(t)) \to 0$
-    - 条件： $S_{ij}=0 \iff h_i(x_i)=h_j(x_j)$、結合グラフの連結性、共有零集合の非空性、降下条件。収束先は共有TCZであり、個々の $TCZ_i$ ではない。
+    - 条件： $S_{ij}=0 \iff h_i(x_i)=h_j(x_j)$、結合グラフの連結性、共有零集合の非空性、降下条件。収束先は共有TCZであり、個々の $TCZ_i$ ではない。ただし証明が使うのは共同方策 $\pi_2$、または $\Phi_2$ を正確なポテンシャルとする分散方策が補題0条件を満たすことであり、個人ごとの最小化（Nash型）が共同最小化や $\Phi_2$ の降下を生むことは示されていない。正確ポテンシャル性は仮定である。
 - **定理3：抽象的共有TCZ収束定理／苫米地LUB抽象定理**
     - 中心式： $\mathcal{A}(x)=0 \iff \varphi(x)=LUB(W_1,\dots,W_N)$、 $\mathcal{A}(t) \to 0$
     - 展開形： $\pi_i = \arg\min \int\; (V_{0,i} + \sum_j \gamma_{ij} S_{ij} + \eta_i \mathcal{A}_i) ds \Rightarrow \|\iota(\varphi_i(x_i(t))) - \iota(L^*)\| \to 0$、ただし $L^* = \lor W_i$
+    - 条件：残差 $\Phi_3$ について補題0の降下条件と誤差境界、共有零集合 $\Omega_3(t)$ の全時刻非空性（全主体について同時に $\Phi_2=0$ かつ $\varphi_i(x_i)=L^*$ を満たす到達可能状態の存在）、および完備束 $\mathbb{L}$ の単射的順序埋め込み $\iota:\mathbb{L}\hookrightarrow\mathbb{R}^m$ の存在を仮定する。埋め込みの存在は強い制限仮定であり、一般の完備束には成り立たない。収束はこれらの仮定から出ており、argmin の最適性だけからは出ない。
 - **定理4：苫米地臨場感加重定理**
     - 中心式： $\tilde{V} = V_0 - \kappa P Q$、 $\pi_{cP} = \arg\min \int\; \tilde{V} ds \Rightarrow dist(x(t), \Omega_P(t)) \to 0$
-    - $Q$ を固定した偏微分は $\partial \tilde{V}/\partial P = -\kappa Q$。特定未来が局所アトラクタになるには、別に谷分離や降下条件が必要。
+    - 中心式の収束自体にも、残差 $\Phi_4=[\tilde{V}-\theta_P]^+$ についての補題0の降下条件・誤差境界と、$\Omega_P(t)$ の全時刻非空性を仮定することが要る。最適性だけからは従わない。$Q$ を固定した偏微分は $\partial \tilde{V}/\partial P = -\kappa Q$。特定未来が局所アトラクタになるには、別に谷分離や降下条件が必要。
 - **定理5：臨場感加重バランスホイール収束定理**
     - 出典：苫米地英人「認知潜在ポテンシャル理論：認知戦から人間と組織の変革へ」（CLPT）、2026-05-06、https://tomabechi.jp/CLPTpaperJA.html §10、証明は付録B.11。
     - 領域：$\mathcal{D}=\{D_1,\dots,D_{10}\}$（職業・家族・生涯学習・趣味・社会貢献・ファイナンス・健康・抽象度・リーダーシップ・エソテリシティ）。各領域に $X_k, V_{0,k}, P_k, Q_k, g_k$ が対応し、$\tilde{V}_k(x_k,t)=V_{0,k}(x_k,t)-\kappa_k P_k(x_k,t)Q_k(x_k,t)$、$\kappa_k>0$。
@@ -25,7 +26,7 @@
     - 出典：CLPT §11.4〜11.5、証明は付録B.12。
     - 定義：$E_i(y,t\mid x_i(t))\in[0,1]$ は、現在状態から望ましい未来状態 $y$ へ到達し、それをTCZ状態として安定的に維持できるという主体の主観的確率評価。$Q^+=\max(Q,0)$、$Q^-=\max(-Q,0)$ として、$\tilde{V}_E(y,t\mid x_t)=V_0(y,t)-\kappa^+P(y,t)Q^+(y,t)E(y,t\mid x_t)+\kappa^-P(y,t)Q^-(y,t)$（$\kappa^+,\kappa^->0$）。接近項にのみ $E$ が掛かり、回避項には掛からない。$TCZ_{P,E}(x_0)=\bigcup_{t\ge0}\{x(t)\in\mathcal{R}(t;x_0)\mid\tilde{V}_E(x(t),t\mid x_0)\le\theta_E\}$。
     - 条件：閉ループの適切性（解の一意存在と前方完備性）、軌道上で $t\mapsto\tilde{V}_E(x(t),t)$ が絶対連続であること、$\tilde{V}_E$ の下方有界性・強圧性、$\Omega_{6A}=\{z\mid\tilde{V}_E(z,t)\le\theta_E\}$ の非空性、および降下条件 $d\tilde{V}_E/dt\le-\alpha(\tilde{V}_E-\theta_E)$（$\tilde{V}_E>\theta_E$ の範囲でほとんど至る所）。降下条件は仮定であり、最適制御の最適性だけから従うものではない。時刻に依存する閾値集合への距離収束には一様誤差境界 $[\tilde{V}_E-\theta_E]^+\ge\rho(dist(x,\Omega_{6A}(t)))$ が要る。
-    - 結論：$[\tilde{V}_E(x(t),t)-\theta_E]^+\le[\tilde{V}_E(x_0,0)-\theta_E]^+e^{-\alpha t}$、$dist(x^*(t),TCZ_{P,E}(x_0))\to0$。望ましい未来 $g$ で $P(g,t)>0$、$Q^+(g,t)>0$ なら $\partial\tilde{V}_E(g,t)/\partial E=-\kappa^+P(g,t)Q^+(g,t)<0$、すなわち $E$ の上昇は実効ポテンシャルを単調に下げる。
+    - 結論：$[\tilde{V}_E(x(t),t)-\theta_E]^+\le[\tilde{V}_E(x_0,0)-\theta_E]^+e^{-\alpha t}$、$dist(x^*(t),TCZ_{P,E}(x_0))\to0$。望ましい未来 $g$ で $P(g,t)>0$、$Q^+(g,t)>0$ なら $\partial\tilde{V}_E(g,t)/\partial E=-\kappa^+P(g,t)Q^+(g,t)<0$、すなわち $E$ の上昇は実効ポテンシャルを単調に下げる。ただし証明されているのは一様誤差境界のもとでの動く閾値集合 $\Omega_{6A}(t)$ への距離収束 $dist(x^*(t),\Omega_{6A}(t))\to0$ までであり、到達可能性を含む静的集合 $TCZ_{P,E}(x_0)$ への距離収束には、両集合の同定（$\Omega_{6A}(t)$ の点が $x_0$ から到達可能であること等）が別途要る。
     - 定理4との関係：$E\equiv1$ かつ $\kappa^+=\kappa^-=\kappa$ なら $\tilde{V}_E=V_0-\kappa PQ=\tilde{V}$ となり、定理4は定理6Aの特殊例である。定理9の $K_G=P\cdot Q^+\cdot E\cdot C_{Self}$ における $E$ はこのエフィカシーである。ただし $K_G$、$K_{crit}$ の式自体はCLPTにはなく、定理9側の記述に留まる。
 - **定理6B：コレクティブエフィカシー収束定理**
     - 出典：CLPT §11.6〜11.7、証明は付録B.13。
@@ -34,17 +35,21 @@
     - 結論：$[0,1]$ は前方不変で各 $E_i$ は単調増加し、$\Psi_E(t)\le\Psi_E(0)e^{-2ct}\to0$、全員について $E_i(t)\to1$、$CE_G(t)\to1$。
     - 適用範囲：証明で直接用いるのは有効入力の正の下界 $c$ であり、強連結性はその下界が成り立ちうるための構造的前提である。強連結性だけから収束は従わない。Low SharedとHigh SharedではCollective Efficacyの質が異なる（前者は同質性に基づき脆く、後者はLUB型で多様性を許容する）が、収束の式自体は共通である。
 - **定理7：苫米地真のゴール定理／ゴール外部性・制御再構成定理**
-    - 条件： $G \notin TCZ_0$、 $dist(G,TCZ_0) > \varepsilon$、Selfによる設定可能性、 $C_{Self}(G) > 0$、制御再構成可能性
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.4。
+    - 条件： $G \notin TCZ_0$、 $dist(G,TCZ_0) \ge \varepsilon$（$\varepsilon>0$ 固定）、Selfによる設定可能性、 $C_{Self}(G) > 0$、制御再構成可能性（条件(iv)の具体形は $u^*(\cdot;G)\ne u^*_0$、すなわちゴール条件付き最適方策が基準方策と異なること）
     - ゴール条件付き汎関数： $J_G[u] = \int_t^T V_0(x(\tau),\tau) d\tau + \lambda d(x(T),G)^2$。到達可能性は主張しない。
 - **定理8：苫米地未来原点認知時間定理**
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.5。
     - 中心式： $J_G[u] = \int_t^T V_0 d\tau + \lambda d(x(T),G)^2$、 $u^*(t;G) = \arg\min J_G[u]$
-    - 終端条件 $W_G(\cdot,T) = \lambda d(\cdot,G)^2$ を持つHJBにより、現在の制御が未来から決まる。実効的方向は $G \to u^*(t;G) \to I(p|G)$。物理時間の逆行ではない。
+    - 終端条件 $W_G(\cdot,T) = \lambda d(\cdot,G)^2$ を持つHJBにより、現在の制御が未来から決まる。物理時間の逆行ではない。
 - **定理9：苫米地未来原点ゴール達成定理**
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.6。
     - 条件： $K_G = P \cdot Q^+ \cdot E \cdot C_{Self} \ge K_{crit}$、残差 $[\Phi_G - \theta_G]^+$ に対する降下条件と誤差境界
     - 結論： $dist(x(t), TCZ_G(t)) \to 0$。 $K_G \ge K_{crit}$ だけでは降下は従わない。
 - **定理10：苫米地認知宇宙定理／LUB基準認知時間定理**
+    - 出典：苫米地英人「認知潜在ポテンシャル自由エネルギー理論」完全解説版、2026-09-02、https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryLayJA.html 第5章。
     - 定義： $\tau_L(x) = d_L(x, G_L)$
-    - 条件付き結論： $d\tau_L/dt \le -c_L \tau_L$、 $c_L > 0$ が成り立つなら $\tau_L(t) \to 0$、したがって $x(t) \to G_L$。降下は最適性から導かれるのではなく、仮定A8に置かれた仮定である。
+    - 条件付き結論： $d\tau_L/dt \le -c_L \tau_L$、 $c_L > 0$ が成り立つなら $\tau_L(t) \to 0$、すなわち擬距離 $d_L$ の意味で $G_L$ へ収束する（$d_L$ は擬距離であり、零距離でも点が一致するとは限らないため、点収束 $x(t) \to G_L$ とは読まない）。降下は最適性から導かれるのではなく、仮定として置かれたものである。
 
 ## 定理11から20
 
@@ -58,7 +63,7 @@
     - 定義：拡張進化適応度汎関数 $F_i(\alpha_i,\rho_i,\sigma_i)=\int_0^T[-V_i+\beta_i(\alpha_i)Share_i(\alpha_i)+\nu_iG_i(\alpha_i)+\mu_iPres_i(\rho_i,\alpha_i)+\omega_iSym_i(\sigma_i,\rho_i,\alpha_i)-C_i(\alpha_i,\rho_i,\sigma_i)]dt$。
     - 条件E1〜E3（限界利益条件）：関連する適応領域（低 $\alpha$・低 $\rho$・低 $\sigma$ 領域）で総適応度の偏微分が正、すなわち $\partial F_i/\partial\alpha_i>0$、$\partial F_i/\partial\rho_i>0$、$\partial F_i/\partial\sigma_i>0$。重みや各便益・コストが同じ形質に依存するときは交差項がすべて入る。成分ごとの便益勾配が正であるだけでは足りない（同論文に反例あり）。
     - 条件E4（力学系条件）：$z_i=(\alpha_i,\rho_i,\sigma_i)$ はコンパクトなパラメータ領域 $D$ 上を動き、$F_i\in C^1(D)$ は上に有界。選択ダイナミクスは正定値勾配上昇系 $\dot{z}_i=M_i(z_i)\nabla F_i(z_i)$（$M_i$ 対称正定値）で、$F_i,M_i$ は $t$ に陽依存しない（自励系）。
-    - 結論：(i) $dF_i/dt=\nabla F_i^\top M_i\nabla F_i\ge0$（等号は $\nabla F_i=0$ のときに限る）であり、$F_i$ は単調非減少で収束する。(ii) 軌道の $\omega$ 極限集合は臨界点集合 $\{\nabla F_i=0\}$ に含まれる。(iii) 低抽象・低臨場感・低象徴能力領域の点は停留点ではなく局所最大でもありえず、最大点は存在するがその領域には存在しない。
+    - 結論：(i) $dF_i/dt=\nabla F_i^\top M_i\nabla F_i\ge0$（等号は $\nabla F_i=0$ のときに限る）であり、$F_i$ は単調非減少で収束する。(ii) 軌道の $\omega$ 極限集合は臨界点集合 $\{\nabla F_i=0\}$ に含まれる。(iii) 低抽象・低臨場感・低象徴能力領域の点は停留点ではなく局所最大でもありえず、最大点は存在するがその領域には存在しない。ただし (iii) が排除するのは低領域の内点における停留点・局所最大であり、$D$ の境界上の制約付き最大点を排除する留保はない（低領域が $D$ の境界と交わる場合、境界上の最大点が低領域内にある可能性は排除されていない）。軌道が全時刻 $D$ 内に留まる不変性も条件E4に暗黙に仮定されている。
     - 適用範囲：各形質座標 $\alpha,\rho,\sigma$ の単調増加までは保証されず、大域最適の位置も主張されない。勾配上昇系は仮定であり、集団遺伝学的な選択過程から導かれたものではない。LaSalle不変原理の適用は自励系であることに基づく。系として人類の認知未来時間原点 $G_H=LUB_{Human}(TCZ_1,\dots,TCZ_N)$ が述べられるが、これは「$G_H$ が長期共有適応度を最大化するなら」という追加条件付きであり、定理12の結論そのものではない。
 - **定理13：欠番（存在しない）**
     - 出典：苫米地英人「認知潜在ポテンシャル自由エネルギー理論」、2026-09-02、https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryJA.html §0.4。「定理番号は本体系の通し番号を保存する。定理13は欠番であり、本体系に定理13は存在しない（定理6が6A・6Bに分岐したことにより番号と個数のずれを吸収するための、意図的な空番である）」。
@@ -73,15 +78,17 @@
     - 結論： $dS_{gen}/dt = \Pi(t) \ge 0$、 $\Pi = 0$ a.e. $\iff$ $S_{gen}$ 一定。認知側の構造化量は $\sum w_\alpha [H_\alpha(t_1)-H_\alpha(t_2)] = [S_{phys}(t_2)-S_{phys}(t_1)] - \int\; \Pi \le S_{phys}(t_2)-S_{phys}(t_1)$ で上から抑えられる。開放系形では $dS_{gen}/dt=\dot{S}_e+\Pi_{gen}$（$\dot{S}_e$ は同一境界を通る正味エントロピー流入率で符号不定、$\Pi_{gen}\ge0$）と書かれる（認知潜在ポテンシャル自由エネルギー理論、2026-09-02）。A6′とVitaliで項別微分を正当化する。交換式A7は仮定であり、経験的発見ではない。
 - **定理16：苫米地自己意識存在・発生定理**
     - 中心式： $SC_{i,h} = \varprojlim K_{i,\alpha}(h) \ne \emptyset$、 $\exists S_{i,h}^* : F_{i,h}(S_{i,h}^*) = S_{i,h}^*$
-    - 存在は位相から、一意性は縮小性 $L<1$ から来る。固定点は履歴 $h$ に相対的で、全履歴共通の実体ではない。 $d_{SC}(F^n S_0, S_{i,h}^*) \le L^n d_{SC}(S_0, S_{i,h}^*)$
+    - 存在は位相から、一意性は縮小性 $L<1$ から来る。ただし固定点の存在には連続自己写像 $F_{i,h}$ の存在（層別写像の可換性から逆極限上に誘導されること）も要り、縮小性は逆極限上の完備距離に関する追加仮定である（逆極限は一般に距離化可能とは限らない）。固定点は履歴 $h$ に相対的で、全履歴共通の実体ではない。 $d_{SC}(F^n S_0, S_{i,h}^*) \le L^n d_{SC}(S_0, S_{i,h}^*)$
 - **定理17：未確認**
     - 公開資料に他者認識定理としての定式化なし。
 - **定理18：苫米地内省言語進化定理**
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.9。
     - 条件： $I(Z;M_\ell|Y) > 0$、 $H(Z|Y) < \infty$、言語なし方策が空記号で埋め込める、適応度 $F(\ell) = \int_0^T [B(t,\ell)-C(t,\ell)] dt$ で区間 $(\ell_a,\ell_b)$ 上 $\partial_\ell B > \partial_\ell C$
     - 結論： $H(Z|Y,M_\ell) < H(Z|Y)$、 $\Pi_0 \subseteq \Pi_\ell$、 $\partial F/\partial \ell > 0$（区間上）。能力の単調増加には別条件が必要。
 - **定理19：苫米地自由意思定理**
     - 定義： $\mathcal{F}_i(\alpha) := \sup_{d,\pi} I(G_d;Y_d^\pi|X_d)$
-    - 結論： $\alpha \preceq \beta \Rightarrow \mathcal{F}_i(\alpha) \le \mathcal{F}_i(\beta)$、 $\mathcal{F}_i(0)=\min$、 $\mathcal{F}_i(\top)=\max$。正規化 $f_i(\alpha) = [\mathcal{F}_i(\alpha)-\mathcal{F}_i(0)]/[\mathcal{F}_i(\top)-\mathcal{F}_i(0)]$ で $f_i(0)=0$、 $f_i(\top)=1$。決定論的単射方策で $I(G;Y|X)=H(G|X)$ を達成でき、ランダム性は不要。
+    - 条件：$\alpha\preceq\beta$ に対し、低抽象度の全問題・方策が同時分布と評価値を保って高抽象度に埋め込める評価値保存単射 $\iota_{\alpha\beta}:\mathfrak{C}_{i,\alpha}\hookrightarrow\mathfrak{C}_{i,\beta}$ の存在、および上限 $\mathcal{F}_i(\alpha)$ の有限性を仮定する。単調性は抽象度そのものからではなく、この埋め込み仮定から出る。
+    - 結論： $\alpha \preceq \beta \Rightarrow \mathcal{F}_i(\alpha) \le \mathcal{F}_i(\beta)$、 $\mathcal{F}_i(0)=\min$、 $\mathcal{F}_i(\top)=\max$。分母条件 $\mathcal{F}_i(\top)>\mathcal{F}_i(0)$ のもとで正規化 $f_i(\alpha) = [\mathcal{F}_i(\alpha)-\mathcal{F}_i(0)]/[\mathcal{F}_i(\top)-\mathcal{F}_i(0)]$ が定義でき、 $f_i(0)=0$、 $f_i(\top)=1$（$\mathcal{F}_i(\top)=\mathcal{F}_i(0)$ のとき正規化は定義できない）。決定論的単射方策で $I(G;Y|X)=H(G|X)$ を達成でき、ランダム性は不要。
 - **定理20：苫米地象徴臨場感方向性定理**
     - 条件20.A、20.Bのもとで $\dot{D} \le -c \|\nabla D\|_M^2 < 0$、 $\langle \dot{x}, du_\sigma \rangle_{M^{-1}} = -\dot{D} > 0$。さらにPL型境界で $D(t) \le D(0)e^{-2\mu c t}$、 $dist(x(t), Z_{u_\sigma}) \to 0$。これは部分情報内の特定LUBへの方向であり、方向の正しさの証明ではない。
 
@@ -89,9 +96,9 @@
 
 - **定理21：苫米地包摂半順序臨場感方向性定理**
     - 定義： $\tilde{V}_{\mu,p} := V_0 - \kappa p S_{\mu i}$、 $p_{crit} := (1/\kappa m)\max\{\beta, B/r\}$
-    - 結論： $p > p_{crit}$ なら $\tilde{V}_{\mu,p}$ は $U_b$ 内部に一意の最小点 $x_b^*$ を持ち、 $\|x_b^* - x_b\| \le B/c$、 $c = \kappa p m - \beta > 0$、閉ループは $x_b^*$ へ指数収束する。
+    - 結論： $p > p_{crit}$ なら $\tilde{V}_{\mu,p}$ は $U_b$ 内部に一意の最小点 $x_b^*$ を持ち、 $\|x_b^* - x_b\| \le B/c$、 $c = \kappa p m - \beta > 0$、閉ループは $x_b^*$ へ指数収束する。ここで $B$ は背景勾配の bound（$\|\nabla V_0\|\le B$）、$\beta$ は背景Hessianの下界、$m$ は方向的偏りの強さ（$-\nabla^2S_{\mu i}\succeq mI$）、$r$ は球 $U_b$ の半径である。指数収束には、前向き不変な部分準位集合（閉包が $int\,U_b$ に含まれる）から出発し、軌道が $U_b$ 内に留まることが要る。
 - **定理22：苫米地高高度LUB臨場感定理**
-    - 更新： $u_{n+1} = u_n \lor v_{n+1} \Rightarrow u_n \prec u_{n+1}$、段階ごとに指数安定、 $\mathcal{F}_i(u_n) \le \mathcal{F}_i(u_{n+1})$、 $u_\infty = \lor u_n \preceq \top$。消去ではなく包摂による上昇である。
+    - 更新： $u_{n+1} = u_n \lor v_{n+1}$ により $u_n \preceq u_{n+1}$ であり、厳密上昇 $u_n \prec u_{n+1}$ は $v_{n+1} \npreceq u_n$ のときだけ成り立つ（$v_{n+1} \preceq u_n$ なら $u_{n+1}=u_n$）。段階ごとに指数安定（ただしこれはポテンシャル値の減衰であり、距離の指数評価は追加条件のもとでのみ条件付きで述べられる）、定理19の評価値保存埋め込み仮定のもとで $\mathcal{F}_i(u_n) \le \mathcal{F}_i(u_{n+1})$、 $u_\infty = \lor u_n \preceq \top$。消去ではなく包摂による上昇である。
 - **定理23：諸行無常定理**
     - 条件23-A：持続的厳密散逸 $\int_{t_1}^{t_2} \Pi_{gen} ds > 0$
     - 結論：任意の $t_1 < t_2$ について完全状態 $z(t_2) \ne z(t_1)$。条件23-Bのもとで $TCZ_{n+1}^{cl} \ne TCZ_n^{cl}$。有限段で固定しない。
@@ -100,29 +107,36 @@
     - 結論： $J_{a,\rho}^*(x,T) > 0$
 - **定理25：諸法無我定理**
     - 結論： $\lnot \exists S_0 \forall h : F_{i,h}(S_0) = S_0$、 $\forall d \in \mathfrak{D} \; \forall \alpha \in \mathbb{L} : \lnot Atman(d,\alpha)$
-    - 条件：25-Aから25-D、特に履歴感応性と関係的機能完備性25-D。定理16の履歴相対的固定点の存在と両立する。
+    - 条件：25-Aから25-D、特に履歴感応性と関係的機能完備性25-D。定理16の履歴相対的固定点の存在と両立する。ただし条件25-B（包摂支持の上向き閉性）と25-C（双方向関係とグラフ連結性）は証明で使われておらず、決定条件は履歴感応性25-Aと関係的機能完備性25-Dである。
 - **定理26：涅槃寂静定理**
     - 定義： $\mathcal{N}_\top(T) = \mathcal{B}_{alive} \cap \{x | J_{\top,\rho}^*(x,T) = 0\}$
-    - 結論： $W_\top(x(t),t) \le W_\top(x(T),T)e^{-\lambda(t-T)} \Rightarrow dist(x(t), \mathcal{N}_\top(t)) \to 0$、永久苦滅 $\iff a = \top \land x \in \mathcal{N}_\top$。消えるのは $V$ 自体ではなく、最適残余価値 $J^*$ である。 $V \equiv 0$ と読む解釈は、生きたままでは実現不可能として退けられている。
+    - 条件26-A：全時刻で $\mathcal{N}_\top(T)$ が非空・閉・前向き不変であること、時刻に依らない一様なLyapunov挟み込みと減衰（$c_1,c_2,\lambda$）、$J^*$ を距離で抑える一様な法、全初期対で同時に最適な単一の指定方策 $\pi^\top_0$ の存在を仮定する。零苦集合の存在・安定性そのものは証明されておらず、存在と安定性を仮定すれば接近が従うという構造である。
+    - 結論： $W_\top(x(t),t) \le W_\top(x(T),T)e^{-\lambda(t-T)} \Rightarrow dist(x(t), \mathcal{N}_\top(t)) \to 0$、$x\in\mathcal{B}_{alive}$ の範囲で永久苦滅 $\iff a = \top \land x \in \mathcal{N}_\top(T)$（$\mathcal{N}_\top(T)$ は時刻 $T$ に依存する）。消えるのは $V$ 自体ではなく、最適残余価値 $J^*$ である。 $V \equiv 0$ と読む解釈は、生きたままでは実現不可能として退けられている。
 - **定理27：無明起行定理／Ignorance-Conditioned Volitional Formations（$Avijj\bar{a}paccay\bar{a}\ sa\dot{n}kh\bar{a}r\bar{a}$）**
     - 出典：Hideto Tomabechi, "Theorem 27: Ignorance-Conditioned Volitional Formations", 2026-08-09, https://tomabechi.jp/TomabechiAvijjaSankharaEN.html 。快・不快統一定理という名称や報酬予測誤差の式ではない。
     - 定義：型付き操作的無明 $Avijj\bar{a}_{27}(a,x,T) :\iff \lnot PZS(a,x,T) \iff [a\prec\top] \lor [a=\top \land x\notin\mathcal{N}_\top(T)]$。最高抽象度での無明残差は $Ign_{27}(x,t) := W_\top(x,t)$ で、$Ign_{27}=0 \iff x\in\mathcal{N}_\top(t)$、$Ign_{27}>0 \iff Avijj\bar{a}_{27}(\top,x,t)$。
     - 条件：定理26の常設仮定（指定方策 $\pi^{\top}_0$ の存在と全初期対に対する同時最適性を含む）と条件26-A、および $t\mapsto W_\top(x(t),t)$ の局所Lipschitz正則性。$a\prec\top$ 側の同値には条件24-Aも要る。
     - 結論（降下率）：$Avijj\bar{a}_{27}(\top,x(t),t) \Rightarrow Des_{27}(t) := -D^+_t W_\top(x(t),t) \ge \lambda Ign_{27}(x(t),t) \ge \lambda c_1 dist(x(t),\mathcal{N}_\top(t))^2 > 0$。この段階では降下が自然ドリフトによる可能性を排除できず、意志形成とは呼ばない。
     - 条件27-A（実際のアクチュエータによる帰属）：制御アフィン系 $\dot{x}=f_0(x,t)+G(x,t)u$、指定入力 $u_0=\pi^{\top}_0$ と独立に固定した参照入力 $u_{tr}$、$\eta_{27}:=u_0-u_{tr}$、参照閉ループ単独では残差水準が変わらないこと（$\partial_t W_\top+\nabla_x W_\top^T F^{tr}_\top=0$）などを仮定する。
-    - 結論（意志形成）：条件27-Aのもと、ほとんど至る所で $Des_{27}(t)=-\nabla_x W_\top^T G\eta_{27}\ge\lambda W_\top$ であり、$Avijj\bar{a}_{27}(\top,x(t),t) \Rightarrow Sa\dot{n}kh\bar{a}r\bar{a}_{27}(x(t),t) \land \eta_{27}\ne 0 \land G\eta_{27}\ne 0$。ここで $Sa\dot{n}kh\bar{a}r\bar{a}_{27} :\iff -\nabla_x W_\top^T G\eta_{27}>0$ はモデル相対的な定義であり、パーリ原典の身・口・意の行の全体と同値とは主張しない。
+    - 結論（意志形成）：条件27-Aのもと、ほとんど至る所の $t$ で $Des_{27}(t)=-\nabla_x W_\top^T G\eta_{27}\ge\lambda W_\top$ であり、ほとんど至る所の $t$ で $Avijj\bar{a}_{27}(\top,x(t),t) \Rightarrow Sa\dot{n}kh\bar{a}r\bar{a}_{27}(x(t),t) \land \eta_{27}\ne 0 \land G\eta_{27}\ne 0$（全時刻での主張ではない。a.e.量化子を落として読まない）。ここで $Sa\dot{n}kh\bar{a}r\bar{a}_{27} :\iff -\nabla_x W_\top^T G\eta_{27}>0$ はモデル相対的な定義であり、パーリ原典の身・口・意の行の全体と同値とは主張しない。
     - 逆向き：$x(T)\in\mathcal{N}_\top(T)$ なら $t\ge T$ で $Des_{27}(t)=0$、条件27-Aのもとほとんど至る所で $-\nabla_x W_\top^T G\eta_{27}=0$。消えるのは無明条件付きの正の寄与のみで、$\eta_{27}$ 自体、接線方向の運動、生命維持、評価やフィードバックの全てではない。
     - 適用範囲：$a\prec\top$ の各層で瞬時制御の非零を言うには、層ごとのLyapunov関数と条件27-Aに相当する帰属が別に要る。定理24の $J^*>0$ だけからは従わない。
 - **定理28：涅槃無我・型整合定理**
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §4。
+    - 条件：定理24・25・26を前提とし、条件28-A（涅槃過程を定理25の現象領域に含める追加仮定）のもとで成り立つ。型整合部は定理24の結論と定理26の分類からの帰結であり、無我部は条件28-Aのもとで定理25を適用するものである。
     - タグ付き直和 $\mathfrak{X} := (\sqcup_{a \prec \top} \{a\} \times X_a) \sqcup (\{\top\} \times \mathcal{B}_{alive})$ 上で、 $\mathfrak{D}_{<\top} \cap Nir(T) = \emptyset$、 $(a,x) \in \mathfrak{D}_{<\top} \Rightarrow J_{a,\rho}^* > 0$、 $(\top,x) \in Nir(T) \Rightarrow J_{\top,\rho}^* = 0$、 $PZS(a,x,T) \iff [a=\top \land x \in \mathcal{N}_\top(T)]$、 $\lnot Atman(d_N, \top)$。一切皆苦と涅槃寂静は排他的な型付き領域を支配する。
 - **定理29：形式法体系無自性・不完備定理**
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §5。
     - 条件29-A（有効性、算術的強さ、健全性）を満たす $\mathbb{T}_h$ について、真で決定不能な文 $G_h$ が存在する、 $\mathbb{T}_h \nvdash Con(\mathbb{T}_h)$、理論・機械依存の定数 $c_{h,U}$ による $K_U$ 天井がある。条件29-Bのもとで $\forall a \, \lnot Atman(d_\mathbb{T},a)$。条件29-Cのもとで $Th(\mathbb{T}_0) \subsetneq Th(\mathbb{T}_1) \subsetneq \cdots$。弱い決定可能体系など条件を満たさない体系には適用されない。
 - **定理30：エントロピー交換自我構成定理**
-    - 条件30-Aから30-Cのもとで、空でない内省文字列 $m$ は一意の固定点 $S_m^*$ を選び、 $d_{SC}(G_m^n S_0, S_m^*) \le (q_F q_m)^n d_{SC}(S_0, S_m^*)$、 $\mathfrak{E}_i[m] := (S_m^*, M(S_m^*), \pi_{c,m}^{(\ell),*})$ が言語・履歴相対的Ego配置になる。 $\Delta \mathcal{H}_{ego} = -\sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) \le 0$、 $\Delta S_{phys} = \sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) + \int\; \Pi \ge 0$。
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §6。
+    - 条件30-Aから30-Cのもとで、空でない内省文字列 $m$ は一意の固定点 $S_m^*$ を選び、 $d_{SC}(G_m^n S_0, S_m^*) \le (q_F q_m)^n d_{SC}(S_0, S_m^*)$、 $\mathfrak{E}_i[m] := (S_m^*, M(S_m^*), \pi_{c,m}^{(\ell),*})$ が言語・履歴相対的Ego配置になる。 $\Delta \mathcal{H}_{ego} = -\sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) \le 0$、 $\Delta S_{phys} = \sum_{a>0} w_a I(Z_a;M|\mathcal{G}_{t_1}) + \int\; \Pi \ge 0$。ただしエントロピー等式は、同一対象 $Z$ を固定した区間で、$t\mapsto H(Z_a|\mathcal{G}_t)$ の絶対連続性（言語情報の連続的蓄積）を前提する。離散更新の場合は等式がそのままでは崩れ、跳びの散逸項を足した形が必要になる（跳びをまたいだ等式としては使えない）。
 - **定理31：内省言語閉包・低抽象度六道輪廻定理／数理言語罠定理**
-    - 条件31-Aから31-Cのもとで、 $x(t) \in K_{\bar{a}}$（ $\forall t \ge 0$）、 $d(x(t),C_\ell) \le \sqrt{c_2/c_1} e^{-\lambda t} d(x_0,C_\ell)$。高抽象度目標集合 $H$ について $d(x(t),H) \ge \delta_H$。さらに条件31-D（6分割が空でないBorel集合で、粗視化過程が時間均一既約Markov連鎖）のもとで、 $Pr(Z_n = r \text{ i.o.}) = 1$、頻度 $\to \mu_r > 0$。数6自体に数学的内容はない。
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §7。
+    - 条件31-Aから31-Cのもとで、初期条件 $x_0\in B_\ell$（吸引域内）と、言語・評価体制が全時刻固定であることを前提に、 $x(t) \in K_{\bar{a}}$（ $\forall t \ge 0$）、 $d(x(t),C_\ell) \le \sqrt{c_2/c_1} e^{-\lambda t} d(x_0,C_\ell)$。高抽象度目標集合 $H$ について、集合間距離の仮定 $\delta_H>0$ のもとで $d(x(t),H) \ge \delta_H$。さらに条件31-D（6分割が空でないBorel集合で、粗視化過程が時間均一既約Markov連鎖）のもとで、 $Pr(Z_n = r \text{ i.o.}) = 1$、頻度 $\to \mu_r > 0$。数6自体に数学的内容はない。
 - **定理32：未来TCZホメオスタシス絶対他力定理**
-    - 条件32-Aから32-Cのもとで、 $G \in C_G(t)$（ $\forall t \ge t_0$）、 $d(x(t),C_G(t)) \le \sqrt{a_2/a_1} e^{-\lambda_G(t-t_0)} d(x(t_0),C_G(t_0)) \to 0$。到達時間上限 $T_\delta := t_0 + (1/\lambda_G)\max\{0, \ln(\sqrt{a_2/a_1} d_0/\delta)\}$。絶対他力は超自然力ではなく、再構成された閉ループが旧Egoの追加努力なしに収束するという操作的名称である。
+    - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §8。
+    - 条件32-Aから32-Cのもとで、 $G \in C_G(t)$（ $\forall t \ge t_0$）、 $d(x(t),C_G(t)) \le \sqrt{a_2/a_1} e^{-\lambda_G(t-t_0)} d(x(t_0),C_G(t_0)) \to 0$。到達時間上限は $d_0>0$ のとき $T_\delta := t_0 + (1/\lambda_G)\max\{0, \ln(\sqrt{a_2/a_1} d_0/\delta)\}$、$d_0=0$ のとき $T_\delta=t_0$（既に到達している）。絶対他力は超自然力ではなく、再構成された閉ループが旧Egoの追加努力なしに収束するという操作的名称である。
 
 ## 定理33から40
 

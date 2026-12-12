@@ -2,7 +2,7 @@
 
 ## 前提
 
-- 回答の根拠は、同梱の定理一覧 `references/tomabechi-theorems.md`（苫米地定理1〜40）のみとする。一覧は2026-12-09にユーザーが提示し、読み込みを指示したもので、定理5・6A・6Bは2026-05-06公開のCLPT（https://tomabechi.jp/CLPTpaperJA.html）、定理11・12は2026年公開の苫米地進化論（5定理版）（https://tomabechi.jp/TomabechiEvolution5theoremsJA.html）、定理27は2026-08-09公開の Theorem 27（https://tomabechi.jp/TomabechiAvijjaSankharaEN.html）、定理13の欠番と定理38′・39は2026-09-02公開の認知潜在ポテンシャル自由エネルギー理論（https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryJA.html）、定理40は2026-10-03改訂版の認知潜在ポテンシャル・エクセルギー理論（https://tomabechi.jp/CognitiveLatentPotentialExergyTheoryJA.html）、定理14の名称・中心式は著者のX投稿（https://x.com/DrTomabechi/status/2118623042746376569）に基づき2026-12-12に更新した。CLPTの取り込みは定理5・6A・6Bに限る。CLPTは進化を「第11定理」と呼ぶが、進化論（5定理版）の正典対応では象徴文化生成が定理11、進化が定理12であり、本一覧はこの対応に従う。
+- 回答の根拠は、同梱の定理一覧 `references/tomabechi-theorems.md`（苫米地定理1〜40）のみとする。一覧は2026-12-09にユーザーが提示し、読み込みを指示したもので、定理5・6A・6Bは2026-05-06公開のCLPT（https://tomabechi.jp/CLPTpaperJA.html）、定理11・12は2026年公開の苫米地進化論（5定理版）（https://tomabechi.jp/TomabechiEvolution5theoremsJA.html）、定理27は2026-08-09公開の Theorem 27（https://tomabechi.jp/TomabechiAvijjaSankharaEN.html）、定理13の欠番と定理38′・39は2026-09-02公開の認知潜在ポテンシャル自由エネルギー理論（https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryJA.html）、定理40は2026-10-03改訂版の認知潜在ポテンシャル・エクセルギー理論（https://tomabechi.jp/CognitiveLatentPotentialExergyTheoryJA.html）、定理14の名称・中心式は著者のX投稿（https://x.com/DrTomabechi/status/2118623042746376569）、定理7・8・9・18・28・29・30・31・32は苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版（https://tomabechi.jp/TomabechiTheorems28to32JA.html）、定理10は認知潜在ポテンシャル自由エネルギー理論完全解説版第5章（https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryLayJA.html）に基づき2026-12-12に更新した。CLPTの取り込みは定理5・6A・6Bに限る。CLPTは進化を「第11定理」と呼ぶが、進化論（5定理版）の正典対応では象徴文化生成が定理11、進化が定理12であり、本一覧はこの対応に従う。
 - 一覧にない概念、一覧の条件では導けない主張は、その旨を分けて述べる。一般論や通説で補わない。
 
 ## 回答ルール（必須）
@@ -26,19 +26,19 @@
 
 ### ゴール（定理7）
 
-- $G \notin TCZ_0$、$dist(G,TCZ_0)>\varepsilon$（外部性）、Selfによる設定可能性、$C_{Self}(G)>0$、制御再構成可能性を満たす未来状態。
+- $G \notin TCZ_0$、$dist(G,TCZ_0)\ge\varepsilon$（外部性）、Selfによる設定可能性、$C_{Self}(G)>0$、制御再構成可能性を満たす未来状態。
 - ゴール条件付き汎関数： $J_G[u] = \int_t^T V_0(x(\tau),\tau)\,d\tau + \lambda d(x(T),G)^2$。
 - 定理7は到達可能性を主張しない。
 
 ### 外部性（定理7）
 
-- 基準は人や環境ではなく $TCZ_0$。$G \notin TCZ_0$ に加えて $dist(G,TCZ_0)>\varepsilon$ の分離マージンが要る。
+- 基準は人や環境ではなく $TCZ_0$。$G \notin TCZ_0$ に加えて $dist(G,TCZ_0)\ge\varepsilon$ の分離マージンが要る。
 - 由来（他者から与えられたか、自分の中から湧いたか）は見ない。位置だけの条件。他者由来なら「Selfによる設定可能性」で、TCZ内の願望なら外部性で落ちる。
 
 ### 未来原点（定理8）
 
 - 設定可能性（定理7の条件）とは別。実際に置かれた $G$ が終端条件 $W_G(\cdot,T)=\lambda d(\cdot,G)^2$ としてHJBに入り、現在の制御を決める働き。
-- 実効的方向： $G \to u^*(t;G) \to I(p|G)$、$u^*(t;G)=\arg\min J_G[u]$。物理時間の逆行ではない。
+- 実効的方向： $G$ が終端条件を通じて $u^*(t;G)=\arg\min J_G[u]$ を決める。物理時間の逆行ではない。
 - 定理10では $G_L$ が認知時間 $\tau_L(x)=d_L(x,G_L)$ の基準点になる。
 
 ### ゴール達成（定理9・32）
@@ -107,7 +107,7 @@
 ### 自己参照（定理8・16・25・29・30・32）
 
 - 「ゴールを持ちたいからゴールを持つ」という動機の循環は一覧にない。欲求・願望は変数として定義されていない。
-- 一覧にある自己参照は固定点と閉ループの形： (1) $G \to u^*(t;G) \to I(p|G)$（定理8）、(2) $G \in C_G(t)$（定理32）、(3) Selfの固定点 $F_{i,h}(S_{i,h}^*)=S_{i,h}^*$（定理16）、内省文字列 $m$ が選ぶ $S_m^*$（定理30）。
+- 一覧にある自己参照は固定点と閉ループの形： (1) $G$ が終端条件を通じて現在の制御 $u^*(t;G)$ を決める形（定理8）、(2) $G \in C_G(t)$（定理32）、(3) Selfの固定点 $F_{i,h}(S_{i,h}^*)=S_{i,h}^*$（定理16）、内省文字列 $m$ が選ぶ $S_m^*$（定理30）。
 - 定理25が歯止め： 全履歴共通の固定点は存在しない。定理29では自己参照は決定不能文 $G_h$ という限界として現れる。
 - 「ゴールを持っている状態」を二階のゴール $G_{meta}$ と置く定式化は一覧にない。仮に置いても定理7の条件を通常の $G$ と同じく通る必要がある。
 
