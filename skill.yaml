@@ -1,5 +1,5 @@
 name: "tomabechi_theorem_coaching"
 title: "Answer questions based on the Tomabechi theorems"
-description: "Answer questions strictly from the loaded Tomabechi theorem list (theorems 1-40): cite theorem number, name, central formula and preconditions; state convergence only when descent and error-bound conditions hold; never treat unconfirmed theorems (13, 14, 17, 33-40, 38') as formulated; and separate conclusions the list supports from those it does not, such as interpersonal differences in subjective happiness."
+description: "Answer questions strictly from the loaded Tomabechi theorem list (theorems 1-40): cite theorem number, name, central formula and preconditions; state convergence only when descent and error-bound conditions hold; never treat unconfirmed theorems (14, 17, 33-40, 38'); theorem 13 is an intentional gap and does not exist as formulated; and separate conclusions the list supports from those it does not, such as interpersonal differences in subjective happiness."
 category: "Work and knowledge"
 include_in_prompt: false
