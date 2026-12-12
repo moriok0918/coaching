@@ -12,10 +12,27 @@
 - **定理4：苫米地臨場感加重定理**
     - 中心式： $\tilde{V} = V_0 - \kappa P Q$、 $\pi_{cP} = \arg\min \int\; \tilde{V} ds \Rightarrow dist(x(t), \Omega_P(t)) \to 0$
     - $Q$ を固定した偏微分は $\partial \tilde{V}/\partial P = -\kappa Q$。特定未来が局所アトラクタになるには、別に谷分離や降下条件が必要。
-- **定理5：未確認**
-    - 公開資料に定理5としての定式化なし。バランスホイール定理としての式は、公開論文からは検証できないため、修正版として提示しない。
-- **定理6：未確認**
-    - 定理9で $K_G = P \cdot Q^+ \cdot E \cdot C_{Self}$ とされ、 $E$ は「定理6Aのエフィカシー」と説明されているのみで、6Aの式自体は公開されていない。6A／6Bへの分割や $\varepsilon$ の式も公開資料では確認できない。
+- **定理5：臨場感加重バランスホイール収束定理**
+    - 出典：苫米地英人「認知潜在ポテンシャル理論：認知戦から人間と組織の変革へ」（CLPT）、2026-05-06、https://tomabechi.jp/CLPTpaperJA.html §10、証明は付録B.11。
+    - 領域：$\mathcal{D}=\{D_1,\dots,D_{10}\}$（職業・家族・生涯学習・趣味・社会貢献・ファイナンス・健康・抽象度・リーダーシップ・エソテリシティ）。各領域に $X_k, V_{0,k}, P_k, Q_k, g_k$ が対応し、$\tilde{V}_k(x_k,t)=V_{0,k}(x_k,t)-\kappa_k P_k(x_k,t)Q_k(x_k,t)$、$\kappa_k>0$。
+    - 心理的バランス：領域別ゴール顕現度 $s^E_k(t)=A_{P,k}(g_k\mid x_t)\cdot P_k(g_k,t)\cdot Q^+_k(g_k,t)\cdot E_k(g_k,t\mid x_t)$、ただし $A_{P,k}(g_k\mid x_t)=\exp(-d(\varphi(g_k),TCZ_{P,k}(x_t))^2/\sigma_k^2)$。$b^E_k(t)=(s^E_k(t)+\varepsilon)/\sum_{\ell=1}^{10}(s^E_\ell(t)+\varepsilon)$（$\varepsilon>0$ は平滑化項。定理7の外部性マージン $\varepsilon$ とは別）。$b^E$ は時間配分ではなく、心理的顕現度の正規化分布である。
+    - 不均衡・不整合・LUB：理想分布 $\omega$（$\omega_k>0$、$\sum_k\omega_k=1$、標準モデルでは $\omega_k=1/10$）に対し $Imb^{E}_{BW}(t)=D_{KL}(\omega\|b^E(t))$。$Frag_{BW}(G)=\sum_{i<j}\rho_{ij}\,Incoh(\varphi(g_i),\varphi(g_j))$（ここでの $G=(g_1,\dots,g_{10})$ はゴール集合であり、定理7の単一ゴール $G$ とは別）。$L_G=LUB(\varphi(g_1),\dots,\varphi(g_{10}))$、$A_{BW}(G)=d(L_G,L_{self})^2$。
+    - 中心式：$R_k(x_k,t)=\max(\tilde{V}_k(x_k,t)-\theta_k,0)^2$ として、$\hat{\Phi}_{BW}(z,t)=\sum_{k=1}^{10}\omega_k R_k(x_k,t)+\eta\,Imb^{E}_{BW}(t)+\beta\,Frag_{BW}(G)+\zeta\,A_{BW}(G)$（$\eta,\beta,\zeta>0$、$z=(x,G)$）。
+    - 条件：閉ループ $\dot{z}=F_{BW}(z,t)$ の正則性（局所Lipschitz、解の一意存在と前方完備性）、$\hat{\Phi}_{BW}$ の劣位集合のコンパクト性、Lyapunov減少条件 $\dot{\hat{\Phi}}_{BW}\le-\alpha\hat{\Phi}_{BW}$（$\alpha>0$）。$\hat{\Phi}_{BW}$ が時刻に依存する場合は一様誤差境界 $\hat{\Phi}_{BW}(z,t)\ge\rho(dist(z,TCZ^{BW}_{P,E}(t)))$ も要る。$\arg\min$ の最適性だけからは減少は従わない。
+    - 結論：$\hat{\Phi}_{BW}(z(t),t)\le\hat{\Phi}_{BW}(z(0),0)e^{-\alpha t}\to0$、$dist(z(t),TCZ^{BW}_{P,E}(t))\to0$。各項が非負で重みが正のため、各項も0へ収束する。ただし各領域 $x_k(t)\to TCZ^{\theta_k}_{P,k}$ には領域ごとの一様誤差境界が別に要る。
+    - 適用範囲：$b^E(t)\to\omega$ は相対配分の一致であり、総顕現度が0でも平滑化により一様分布になるため、全領域に実質的な顕現度があることまでは言えない（絶対量の下限が別に要る）。$Frag_{BW}\to0$ が言うのは重み $\rho_{ij}>0$ の領域対の不整合のみで、$\rho_{ij}=0$ の対は判定対象外。閾値版（$\theta_{BW}>0$）では各項の上限だけが従い、各項が0になることは従わない。
+- **定理6A：エフィカシー加重ゴール収束定理**
+    - 出典：CLPT §11.4〜11.5、証明は付録B.12。
+    - 定義：$E_i(y,t\mid x_i(t))\in[0,1]$ は、現在状態から望ましい未来状態 $y$ へ到達し、それをTCZ状態として安定的に維持できるという主体の主観的確率評価。$Q^+=\max(Q,0)$、$Q^-=\max(-Q,0)$ として、$\tilde{V}_E(y,t\mid x_t)=V_0(y,t)-\kappa^+P(y,t)Q^+(y,t)E(y,t\mid x_t)+\kappa^-P(y,t)Q^-(y,t)$（$\kappa^+,\kappa^->0$）。接近項にのみ $E$ が掛かり、回避項には掛からない。$TCZ_{P,E}(x_0)=\bigcup_{t\ge0}\{x(t)\in\mathcal{R}(t;x_0)\mid\tilde{V}_E(x(t),t\mid x_0)\le\theta_E\}$。
+    - 条件：閉ループの適切性（解の一意存在と前方完備性）、軌道上で $t\mapsto\tilde{V}_E(x(t),t)$ が絶対連続であること、$\tilde{V}_E$ の下方有界性・強圧性、$\Omega_{6A}=\{z\mid\tilde{V}_E(z,t)\le\theta_E\}$ の非空性、および降下条件 $d\tilde{V}_E/dt\le-\alpha(\tilde{V}_E-\theta_E)$（$\tilde{V}_E>\theta_E$ の範囲でほとんど至る所）。降下条件は仮定であり、最適制御の最適性だけから従うものではない。時刻に依存する閾値集合への距離収束には一様誤差境界 $[\tilde{V}_E-\theta_E]^+\ge\rho(dist(x,\Omega_{6A}(t)))$ が要る。
+    - 結論：$[\tilde{V}_E(x(t),t)-\theta_E]^+\le[\tilde{V}_E(x_0,0)-\theta_E]^+e^{-\alpha t}$、$dist(x^*(t),TCZ_{P,E}(x_0))\to0$。望ましい未来 $g$ で $P(g,t)>0$、$Q^+(g,t)>0$ なら $\partial\tilde{V}_E(g,t)/\partial E=-\kappa^+P(g,t)Q^+(g,t)<0$、すなわち $E$ の上昇は実効ポテンシャルを単調に下げる。
+    - 定理4との関係：$E\equiv1$ かつ $\kappa^+=\kappa^-=\kappa$ なら $\tilde{V}_E=V_0-\kappa PQ=\tilde{V}$ となり、定理4は定理6Aの特殊例である。定理9の $K_G=P\cdot Q^+\cdot E\cdot C_{Self}$ における $E$ はこのエフィカシーである。ただし $K_G$、$K_{crit}$ の式自体はCLPTにはなく、定理9側の記述に留まる。
+- **定理6B：コレクティブエフィカシー収束定理**
+    - 出典：CLPT §11.6〜11.7、証明は付録B.13。
+    - 定義：$E_i(t)=E_i(g_i,t\mid x_i(t))\in[0,1]$、ダイナミクス $\dot{E}_i=(1-E_i)[\rho_iB_i(t)+\sum_{j\ne i}\gamma_{ij}C^{L/H}_{ij}(t)E_j(t)]$。$B_i$ は成功経験・ブリッジ経験・コーチング入力、$\gamma_{ij}\ge0$ は結合係数、$C^{L/H}_{ij}\in[0,1]$ はLow Shared（交差型）／High Shared（LUB型）の相互影響。指標は $CE_G(t)=(\prod_i(E_i(t)+\varepsilon))^{1/N}-\varepsilon$（$\varepsilon>0$ はゼロ回避項）、証明用Lyapunov関数は $\Psi_E(t)=\sum_i(1-E_i(t))^2$。
+    - 条件：$E_i(0)\in[0,1]$、結合グラフの強連結性、および全ての $i,t$ について有効入力の下界 $\rho_iB_i(t)+\sum_{j\ne i}\gamma_{ij}C^{L/H}_{ij}(t)E_j(t)\ge c>0$。
+    - 結論：$[0,1]$ は前方不変で各 $E_i$ は単調増加し、$\Psi_E(t)\le\Psi_E(0)e^{-2ct}\to0$、全員について $E_i(t)\to1$、$CE_G(t)\to1$。
+    - 適用範囲：証明で直接用いるのは有効入力の正の下界 $c$ であり、強連結性はその下界が成り立ちうるための構造的前提である。強連結性だけから収束は従わない。Low SharedとHigh SharedではCollective Efficacyの質が異なる（前者は同質性に基づき脆く、後者はLUB型で多様性を許容する）が、収束の式自体は共通である。
 - **定理7：苫米地真のゴール定理／ゴール外部性・制御再構成定理**
     - 条件： $G \notin TCZ_0$、 $dist(G,TCZ_0) > \varepsilon$、Selfによる設定可能性、 $C_{Self}(G) > 0$、制御再構成可能性
     - ゴール条件付き汎関数： $J_G[u] = \int_t^T V_0(x(\tau),\tau) d\tau + \lambda d(x(T),G)^2$。到達可能性は主張しない。
