@@ -75,8 +75,15 @@
 - **定理26：涅槃寂静定理**
     - 定義： $\mathcal{N}_\top(T) = \mathcal{B}_{alive} \cap \{x | J_{\top,\rho}^*(x,T) = 0\}$
     - 結論： $W_\top(x(t),t) \le W_\top(x(T),T)e^{-\lambda(t-T)} \Rightarrow dist(x(t), \mathcal{N}_\top(t)) \to 0$、永久苦滅 $\iff a = \top \land x \in \mathcal{N}_\top$。消えるのは $V$ 自体ではなく、最適残余価値 $J^*$ である。 $V \equiv 0$ と読む解釈は、生きたままでは実現不可能として退けられている。
-- **定理27：名称のみ確認、定式化は未確認**
-    - 著者ブログでは定理27は「無明起行」と紹介されている。快・不快統一定理という名称や報酬予測誤差の式は、公開資料と一致しない。定式化自体は公開論文で確認できないため、修正版として提示しない。
+- **定理27：無明起行定理／Ignorance-Conditioned Volitional Formations（$Avijj\bar{a}paccay\bar{a}\ sa\dot{n}kh\bar{a}r\bar{a}$）**
+    - 出典：Hideto Tomabechi, "Theorem 27: Ignorance-Conditioned Volitional Formations", 2026-08-09, https://tomabechi.jp/TomabechiAvijjaSankharaEN.html 。快・不快統一定理という名称や報酬予測誤差の式ではない。
+    - 定義：型付き操作的無明 $Avijj\bar{a}_{27}(a,x,T) :\iff \lnot PZS(a,x,T) \iff [a\prec\top] \lor [a=\top \land x\notin\mathcal{N}_\top(T)]$。最高抽象度での無明残差は $Ign_{27}(x,t) := W_\top(x,t)$ で、$Ign_{27}=0 \iff x\in\mathcal{N}_\top(t)$、$Ign_{27}>0 \iff Avijj\bar{a}_{27}(\top,x,t)$。
+    - 条件：定理26の常設仮定（指定方策 $\pi^{\top}_0$ の存在と全初期対に対する同時最適性を含む）と条件26-A、および $t\mapsto W_\top(x(t),t)$ の局所Lipschitz正則性。$a\prec\top$ 側の同値には条件24-Aも要る。
+    - 結論（降下率）：$Avijj\bar{a}_{27}(\top,x(t),t) \Rightarrow Des_{27}(t) := -D^+_t W_\top(x(t),t) \ge \lambda Ign_{27}(x(t),t) \ge \lambda c_1 dist(x(t),\mathcal{N}_\top(t))^2 > 0$。この段階では降下が自然ドリフトによる可能性を排除できず、意志形成とは呼ばない。
+    - 条件27-A（実際のアクチュエータによる帰属）：制御アフィン系 $\dot{x}=f_0(x,t)+G(x,t)u$、指定入力 $u_0=\pi^{\top}_0$ と独立に固定した参照入力 $u_{tr}$、$\eta_{27}:=u_0-u_{tr}$、参照閉ループ単独では残差水準が変わらないこと（$\partial_t W_\top+\nabla_x W_\top^T F^{tr}_\top=0$）などを仮定する。
+    - 結論（意志形成）：条件27-Aのもと、ほとんど至る所で $Des_{27}(t)=-\nabla_x W_\top^T G\eta_{27}\ge\lambda W_\top$ であり、$Avijj\bar{a}_{27}(\top,x(t),t) \Rightarrow Sa\dot{n}kh\bar{a}r\bar{a}_{27}(x(t),t) \land \eta_{27}\ne 0 \land G\eta_{27}\ne 0$。ここで $Sa\dot{n}kh\bar{a}r\bar{a}_{27} :\iff -\nabla_x W_\top^T G\eta_{27}>0$ はモデル相対的な定義であり、パーリ原典の身・口・意の行の全体と同値とは主張しない。
+    - 逆向き：$x(T)\in\mathcal{N}_\top(T)$ なら $t\ge T$ で $Des_{27}(t)=0$、条件27-Aのもとほとんど至る所で $-\nabla_x W_\top^T G\eta_{27}=0$。消えるのは無明条件付きの正の寄与のみで、$\eta_{27}$ 自体、接線方向の運動、生命維持、評価やフィードバックの全てではない。
+    - 適用範囲：$a\prec\top$ の各層で瞬時制御の非零を言うには、層ごとのLyapunov関数と条件27-Aに相当する帰属が別に要る。定理24の $J^*>0$ だけからは従わない。
 - **定理28：涅槃無我・型整合定理**
     - タグ付き直和 $\mathfrak{X} := (\sqcup_{a \prec \top} \{a\} \times X_a) \sqcup (\{\top\} \times \mathcal{B}_{alive})$ 上で、 $\mathfrak{D}_{<\top} \cap Nir(T) = \emptyset$、 $(a,x) \in \mathfrak{D}_{<\top} \Rightarrow J_{a,\rho}^* > 0$、 $(\top,x) \in Nir(T) \Rightarrow J_{\top,\rho}^* = 0$、 $PZS(a,x,T) \iff [a=\top \land x \in \mathcal{N}_\top(T)]$、 $\lnot Atman(d_N, \top)$。一切皆苦と涅槃寂静は排他的な型付き領域を支配する。
 - **定理29：形式法体系無自性・不完備定理**
