@@ -37,6 +37,7 @@
 - **定理7：苫米地真のゴール定理／ゴール外部性・制御再構成定理**
     - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.4。
     - 条件： $G \notin TCZ_0$、 $dist(G,TCZ_0) \ge \varepsilon$（$\varepsilon>0$ 固定）、Selfによる設定可能性、 $C_{Self}(G) > 0$、制御再構成可能性（条件(iv)の具体形は $u^*(\cdot;G)\ne u^*_0$、すなわちゴール条件付き最適方策が基準方策と異なること）
+    - 定義： $C_{Self}(G)$（一次資料の表記は $CSelf(G)$）はSelf整合度、すなわち候補ゴール $G$ が高位Selfと整合している度合いである。英語版では higher-order self-concordance とされ、その未来が本人のより深いSelfに属している度合いと説明される（https://tomabechi.jp/TomabechiTimeTheoryMin6EN.html §3.1・§3.2・§9）。Selfによる設定可能性（外部強制でなく本人のゴール集合に属すること）とは別の条件であり、$C_{Self}(G)>0$ を外すと負価値または自己不整合な状態が混入するとされる。ただし、Selfの固定点・価値観・履歴などから $C_{Self}(G)$ を計算する式、値域の上限、正規化、測定手続き、時間変化のダイナミクスは、確認した一次資料の範囲では提示されていない。
     - ゴール条件付き汎関数： $J_G[u] = \int_t^T V_0(x(\tau),\tau) d\tau + \lambda d(x(T),G)^2$。到達可能性は主張しない。
 - **定理8：苫米地未来原点認知時間定理**
     - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.5。
@@ -44,7 +45,7 @@
     - 終端条件 $W_G(\cdot,T) = \lambda d(\cdot,G)^2$ を持つHJBにより、現在の制御が未来から決まる。物理時間の逆行ではない。
 - **定理9：苫米地未来原点ゴール達成定理**
     - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.6。
-    - 条件： $K_G = P \cdot Q^+ \cdot E \cdot C_{Self} \ge K_{crit}$、残差 $[\Phi_G - \theta_G]^+$ に対する降下条件と誤差境界
+    - 条件： $K_G = P \cdot Q^+ \cdot E \cdot C_{Self} \ge K_{crit}$、残差 $[\Phi_G - \theta_G]^+$ に対する降下条件と誤差境界。ここで $P$ は臨場感、$Q^+=\max(Q,0)$ は価値符号の正部分、$E$ はエフィカシー、$C_{Self}$ は定理7のSelf整合度 $C_{Self}(G)$ である。
     - 結論： $dist(x(t), TCZ_G(t)) \to 0$。 $K_G \ge K_{crit}$ だけでは降下は従わない。
 - **定理10：苫米地認知宇宙定理／LUB基準認知時間定理**
     - 出典：苫米地英人「認知潜在ポテンシャル自由エネルギー理論」完全解説版、2026-09-02、https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryLayJA.html 第5章。
