@@ -6,4 +6,4 @@
 
 - `SKILL.md` — スキル本体（回答ルール、中心概念の早見表、シミュレーションの型）
 - `skill.yaml` — スキルのメタデータ
-- `references/tomabechi-theorems.md` — 苫米地定理一覧（2026-12-09にユーザーが提示したもの。定理5・6A・6Bは2026-05-06公開の [認知潜在ポテンシャル理論（CLPT）](https://tomabechi.jp/CLPTpaperJA.html)、定理11・12は2026年公開の [苫米地進化論（5定理版）](https://tomabechi.jp/TomabechiEvolution5theoremsJA.html)、定理27は2026-08-09公開の [Theorem 27: Ignorance-Conditioned Volitional Formations](https://tomabechi.jp/TomabechiAvijjaSankharaEN.html) に基づき2026-12-12に更新）
+- `references/tomabechi-theorems.md` — 苫米地定理一覧（2026-12-09にユーザーが提示したもの。定理5・6A・6Bは2026-05-06公開の [認知潜在ポテンシャル理論（CLPT）](https://tomabechi.jp/CLPTpaperJA.html)、定理11・12は2026年公開の [苫米地進化論（5定理版）](https://tomabechi.jp/TomabechiEvolution5theoremsJA.html)、定理27は2026-08-09公開の [Theorem 27: Ignorance-Conditioned Volitional Formations](https://tomabechi.jp/TomabechiAvijjaSankharaEN.html)、定理13の欠番と定理38′・39は2026-09-02公開の [認知潜在ポテンシャル自由エネルギー理論](https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryJA.html)、定理40は2026-10-03改訂版の [認知潜在ポテンシャル・エクセルギー理論](https://tomabechi.jp/CognitiveLatentPotentialExergyTheoryJA.html)、定理14の名称・中心式は [著者のX投稿](https://x.com/DrTomabechi/status/2118623042746376569) に基づき2026-12-12に更新）
