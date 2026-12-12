@@ -11,6 +11,7 @@
     - 展開形： $\pi_i = \arg\min \int\; (V_{0,i} + \sum_j \gamma_{ij} S_{ij} + \eta_i \mathcal{A}_i) ds \Rightarrow \|\iota(\varphi_i(x_i(t))) - \iota(L^*)\| \to 0$、ただし $L^* = \lor W_i$
     - 条件：残差 $\Phi_3$ について補題0の降下条件と誤差境界、共有零集合 $\Omega_3(t)$ の全時刻非空性（全主体について同時に $\Phi_2=0$ かつ $\varphi_i(x_i)=L^*$ を満たす到達可能状態の存在）、および完備束 $\mathbb{L}$ の単射的順序埋め込み $\iota:\mathbb{L}\hookrightarrow\mathbb{R}^m$ の存在を仮定する。埋め込みの存在は強い制限仮定であり、一般の完備束には成り立たない。収束はこれらの仮定から出ており、argmin の最適性だけからは出ない。
 - **定理4：苫米地臨場感加重定理**
+    - 定義： $Q$ は未来世界に対する主体側の価値符号であり、CLPTでは「向かいたい／避けたい方向」と説明される（https://tomabechi.jp/CLPTpaperJA.html 読者ガイド）。社会がその人をどう評価するかという社会的評価ではない。認知状態 $x(t)$ には社会的認識や価値観が含まれるため、他者の評価が主体の認知状態を通じて $Q$ に影響する読みは可能だが（同 §2.1）、社会的評価から $Q$ を計算する式は提示されていない。$Q^+=\max(Q,0)$ も主体側の接近評価の正部分であり、社会的評価と同一視しない。
     - 中心式： $\tilde{V} = V_0 - \kappa P Q$、 $\pi_{cP} = \arg\min \int\; \tilde{V} ds \Rightarrow dist(x(t), \Omega_P(t)) \to 0$
     - 中心式の収束自体にも、残差 $\Phi_4=[\tilde{V}-\theta_P]^+$ についての補題0の降下条件・誤差境界と、$\Omega_P(t)$ の全時刻非空性を仮定することが要る。最適性だけからは従わない。$Q$ を固定した偏微分は $\partial \tilde{V}/\partial P = -\kappa Q$。特定未来が局所アトラクタになるには、別に谷分離や降下条件が必要。
 - **定理5：臨場感加重バランスホイール収束定理**
@@ -45,7 +46,7 @@
     - 終端条件 $W_G(\cdot,T) = \lambda d(\cdot,G)^2$ を持つHJBにより、現在の制御が未来から決まる。物理時間の逆行ではない。
 - **定理9：苫米地未来原点ゴール達成定理**
     - 出典：苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.6。
-    - 条件： $K_G = P \cdot Q^+ \cdot E \cdot C_{Self} \ge K_{crit}$、残差 $[\Phi_G - \theta_G]^+$ に対する降下条件と誤差境界。ここで $P$ は臨場感、$Q^+=\max(Q,0)$ は価値符号の正部分、$E$ はエフィカシー、$C_{Self}$ は定理7のSelf整合度 $C_{Self}(G)$ である。
+    - 条件： $K_G = P \cdot Q^+ \cdot E \cdot C_{Self} \ge K_{crit}$、残差 $[\Phi_G - \theta_G]^+$ に対する降下条件と誤差境界。ここで $P$ は臨場感、$Q^+=\max(Q,0)$ は主体側の価値符号の正部分（社会的評価ではない。定理4の定義参照）、$E$ はエフィカシー、$C_{Self}$ は定理7のSelf整合度 $C_{Self}(G)$ である。
     - 結論： $dist(x(t), TCZ_G(t)) \to 0$。 $K_G \ge K_{crit}$ だけでは降下は従わない。
 - **定理10：苫米地認知宇宙定理／LUB基準認知時間定理**
     - 出典：苫米地英人「認知潜在ポテンシャル自由エネルギー理論」完全解説版、2026-09-02、https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryLayJA.html 第5章。
