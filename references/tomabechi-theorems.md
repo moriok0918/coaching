@@ -1,31 +1,35 @@
 # 苫米地定理一覧（定理1〜40）
 
-2026-12-09にユーザーが提示した一覧を正本とし、一部を一次資料に基づき2026-12-12に更新した。各定理の確認水準は次の通りであり、回答では根拠定理の水準を示す。
+2026-12-09にユーザーが提示した一覧を正本とし、一部を一次資料に基づき2026-12-12に更新し、2026-12-20にtomabechi.jpの論文3本（四法印ミニマル13定理版、認知潜在ポテンシャル自由エネルギー理論、定理28–32厳密定式化版）と照合して更新した。各定理の確認水準は次の通りであり、回答では根拠定理の水準を示す。
 
-- **一次資料確認済み**：定理5、6A、6B、7、8、9、10、11、12、18、27、28、29、30、31、32、38′、39、40（出典は各項目に示す）
-- **部分確認**：定理4（$Q$ の定義はCLPTで確認済み、定理自体の出典行はない）
-- **一覧のみ（一次資料未確認）**：定理1、2、3、15、16、19、20、21、22、23、24、25、26（定理15は開放系形について論文名の言及のみ）
+- **一次資料確認済み**：定理1、2、3、4、5、6A、6B、7、8、9、10、11、12、15、16、18、19、20、21、22、23、24、25、26、27、28、29、30、31、32、38′、39、40（出典は各項目に示す。定理3の別名「苫米地LUB抽象定理」のみ未確認）
+- **部分確認**：該当なし
+- **一覧のみ（一次資料未確認）**：該当なし
 - **未確認**：定理14（名称・中心式のみ確認、前提条件は未確認）、17、33、34、35、36、37、38
 - **欠番**：定理13（存在しない）
 
-補題0（定理2、3、4、14が参照）と、条件20.A・20.B、23-B、25-A〜25-D、29-A〜29-C、30-A〜30-C、31-A〜31-D、32-A〜32-Cなど番号と一部の要約のみで示された条件は、内容が本一覧にない。条件名を並べるだけでは前提条件を示したことにならない。記号の定義・値域・衝突は `references/glossary.md` にまとめる。
+補題0（統一Lyapunov収束補題）と条件20.A・20.B、23-B、25-A〜25-Dの内容は一次資料で確認でき、本一覧と `references/glossary.md` に要約した。一方、条件29-A〜29-C、30-A〜30-C、31-A〜31-D、32-A〜32-Cなど番号と一部の要約のみで示された条件は、内容が本一覧にない。条件名を並べるだけでは前提条件を示したことにならない。記号の定義・値域・衝突は `references/glossary.md` にまとめる。
 
 ## 定理1から10
 
 - **定理1：苫米地主定理／個人TCZ収束定理**
-    - 中心式： $\pi_c = \arg\min \int\; V_0 dt \Rightarrow dist(x(t), TCZ^{cl}_1(t;x_0)) \to 0$
-    - 条件：反復ホライズン実装で、残差 $\Phi_1$ について降下条件と誤差境界を別に仮定する。arg min の存在や有限地平最適性だけからは収束は出ない。
-- **定理2：共有TCZ収束定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §3。苫米地英人「認知潜在ポテンシャル自由エネルギー理論」、2026-09-02、https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryJA.html 第3章、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.1にも再掲。
+    - 中心式： $\pi_c = \arg\min \int\; V_0 dt \Rightarrow dist(x(t), TCZ^{cl}_1(t;x_0)) \to 0$。展開形では $TCZ^{cl}_1(t;x_0):=K_1\cap\{x\mid V_0(x,t)\le\theta\}$（$K_1$ は閉ループ到達可能部分の閉包）、残差 $\Phi_1(x,t):=[V_0(x,t)-\theta]^+$。
+    - 条件：$K_1$ の前向き不変性、スライス $TCZ^{cl}_1(t;x_0)$ の非空性、反復ホライズン実装が前方完全な閉ループを生成すること、残差 $\Phi_1$ について補題0の条件（軌道に沿う絶対連続性・降下条件・誤差境界）を仮定する。arg min の存在や有限地平最適性だけからは収束は出ない。正典TCZ $TCZ(x_0):=\bigcup_{\tau\ge0}[\mathcal{R}(\tau;x_0)\cap\Omega_\theta(\tau)]$ と、距離収束の標的である閉到達可能TCZスライスは区別される（四法印 §2.1）。
+- **定理2：苫米地共有TCZ収束定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §4。
     - 中心式： $\pi_i = \arg\min_{u_i} \int\; (V_{0,i} + \sum_j \gamma_{ij} S_{ij}) ds \Rightarrow dist(\mathbf{x}(t), TCZ_{shared,cl}(t)) \to 0$
-    - 条件： $S_{ij}=0 \iff h_i(x_i)=h_j(x_j)$、結合グラフの連結性、共有零集合の非空性、降下条件。収束先は共有TCZであり、個々の $TCZ_i$ ではない。ただし証明が使うのは共同方策 $\pi_2$、または $\Phi_2$ を正確なポテンシャルとする分散方策が補題0条件を満たすことであり、個人ごとの最小化（Nash型）が共同最小化や $\Phi_2$ の降下を生むことは示されていない。正確ポテンシャル性は仮定である。
-- **定理3：抽象的共有TCZ収束定理／苫米地LUB抽象定理**
+    - 条件： $S_{ij}=0 \iff h_i(x_i)=h_j(x_j)$、結合グラフの連結性と双方向正結合（辺上で $\gamma_{ij}=\gamma_{ji}>0$）、$K_2$ の前向き不変性、共有零集合 $\Omega_2(t)$ の非空性、補題0条件。共有零残差は $\Phi_2(\mathbf{x},t):=\sum_i w_i[V_{0,i}(x_i,t)-\theta_i]^+ + \sum_{\{i,j\}\in E}\gamma_{ij}S_{ij}(x_i,x_j)$（$w_i>0$）。収束先は共有TCZであり、個々の $TCZ_i$ ではない。ただし証明が使うのは共同方策 $\pi_2$、または各主体の走行コストを $w_i[V_{0,i}-\theta_i]^+ + \sum_{j:\{i,j\}\in E}\gamma_{ij}S_{ij}$ に取ることで $\Phi_2$ が正確なポテンシャルになる分散方策が補題0条件を満たすことであり、個人ごとの最小化（Nash型）が共同最小化や $\Phi_2$ の降下を生むことは示されていない。個人TCZ残差と辺の不整合尺度も零へ収束する。
+- **定理3：苫米地抽象的共有TCZ収束定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §5、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.2。別名「苫米地LUB抽象定理」は確認した一次資料のいずれにも現れず、未確認であるため根拠として使わない。
     - 中心式： $\mathcal{A}(x)=0 \iff \varphi(x)=LUB(W_1,\dots,W_N)$、 $\mathcal{A}(t) \to 0$
     - 展開形： $\pi_i = \arg\min \int\; (V_{0,i} + \sum_j \gamma_{ij} S_{ij} + \eta_i \mathcal{A}_i) ds \Rightarrow \|\iota(\varphi_i(x_i(t))) - \iota(L^*)\| \to 0$、ただし $L^* = \lor W_i$
-    - 条件：残差 $\Phi_3$ について補題0の降下条件と誤差境界、共有零集合 $\Omega_3(t)$ の全時刻非空性（全主体について同時に $\Phi_2=0$ かつ $\varphi_i(x_i)=L^*$ を満たす到達可能状態の存在）、および完備束 $\mathbb{L}$ の単射的順序埋め込み $\iota:\mathbb{L}\hookrightarrow\mathbb{R}^m$ の存在を仮定する。埋め込みの存在は強い制限仮定であり、一般の完備束には成り立たない。収束はこれらの仮定から出ており、argmin の最適性だけからは出ない。
+    - 条件：残差 $\Phi_3:=\Phi_2+\sum_i\eta_i\mathcal{A}_i$（$\eta_i>0$、$\mathcal{A}_i(x_i):=\|\iota(\varphi_i(x_i))-\iota(L^*)\|^2$）について補題0の降下条件と誤差境界、$K_3$ の前向き不変性、共有零集合 $\Omega_3(t)$ の全時刻非空性（全主体について同時に $\Phi_2=0$ かつ $\varphi_i(x_i)=L^*$ を満たす到達可能状態の存在）、および完備束 $\mathbb{L}$ の単射的順序埋め込み $\iota:\mathbb{L}\hookrightarrow\mathbb{R}^m$ の存在を仮定する。埋め込みの存在は強い制限仮定であり、一般の完備束には成り立たない。$\iota\circ\varphi_i$ が閉ループ軌道に沿って絶対連続であることも仮定され、$\iota(\mathbb{L})$ が可算（有限束を含む）なら $\varphi_i(x_i(t))$ は軌道上一定となり、本定理は初めから $\varphi_i(x_i(t_0))=L^*$ の場合しか扱わないという留保がある。収束はこれらの仮定から出ており、argmin の最適性だけからは出ない。
 - **定理4：苫米地臨場感加重定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §6（定式化と証明）。$Q$ の定義はCLPT（https://tomabechi.jp/CLPTpaperJA.html）による。
     - 定義： $Q$ は未来世界に対する主体側の価値符号であり、CLPTでは「向かいたい／避けたい方向」と説明される（https://tomabechi.jp/CLPTpaperJA.html 読者ガイド）。社会がその人をどう評価するかという社会的評価ではない。認知状態 $x(t)$ には社会的認識や価値観が含まれるため、他者の評価が主体の認知状態を通じて $Q$ に影響する読みは可能だが（同 §2.1）、社会的評価から $Q$ を計算する式は提示されていない。$Q^+=\max(Q,0)$ も主体側の接近評価の正部分であり、社会的評価と同一視しない。CLPT §5.3では $Q(x,t)\in[-1,1]$ と値域が定義され、+1に近いほど強い接近価値、−1に近いほど強い回避価値、0は中立とされる。ただし $Q$ の時間変化の式や、$Q$ を直接上げる介入手続きは提示されていない。CLPT §11.2は成功条件として $P(g,t)Q(g,t)$ を上げることを挙げるが、その具体的手続きは示されず、同 §11.5では $P$ と $Q$ は本人の現状や価値観で決まる部分が大きく、介入で最も変化させやすいのは $E$ だとされる。$Q^+>0$ なら $P$ や $E$ の上昇で補えるが、$Q^+\approx0$ では積が潰れて補えず、$Q<0$ では定理6Aの回避項 $+\kappa^-PQ^-$ により $P$ の上昇が回避を強める。
     - 中心式： $\tilde{V} = V_0 - \kappa P Q$、 $\pi_{cP} = \arg\min \int\; \tilde{V} ds \Rightarrow dist(x(t), \Omega_P(t)) \to 0$
-    - 中心式の収束自体にも、残差 $\Phi_4=[\tilde{V}-\theta_P]^+$ についての補題0の降下条件・誤差境界と、$\Omega_P(t)$ の全時刻非空性を仮定することが要る。最適性だけからは従わない。$Q$ を固定した偏微分は $\partial \tilde{V}/\partial P = -\kappa Q$。特定未来が局所アトラクタになるには、別に谷分離や降下条件が必要。
+    - 一次資料では臨場感 $P\in[0,1]$、価値符号 $Q\in[-1,1]$、重み $\kappa>0$ とされ、$\tilde{V}(x,t):=V_0(x,t)-\kappa P(x,t)Q(x,t)\ge-\kappa$。中心式の収束自体にも、閉ループ到達可能部分 $K$ の前向き不変性、残差 $\Phi_4=[\tilde{V}-\theta_P]^+$ についての補題0の条件（絶対連続性・降下条件・誤差境界）と、$\Omega_P(t)$ の全時刻非空性を仮定することが要る。最適性だけからは従わない。$Q$ を固定した偏微分は $\partial \tilde{V}/\partial P = -\kappa Q$。特定未来が局所アトラクタになるには、別に谷分離や降下条件が必要。
 - **定理5：臨場感加重バランスホイール収束定理**
     - 出典：苫米地英人「認知潜在ポテンシャル理論：認知戦から人間と組織の変革へ」（CLPT）、2026-05-06、https://tomabechi.jp/CLPTpaperJA.html §10、証明は付録B.11。
     - 領域：$\mathcal{D}=\{D_1,\dots,D_{10}\}$（職業・家族・生涯学習・趣味・社会貢献・ファイナンス・健康・抽象度・リーダーシップ・エソテリシティ）。各領域に $X_k, V_{0,k}, P_k, Q_k, g_k$ が対応し、$\tilde{V}_k(x_k,t)=V_{0,k}(x_k,t)-\kappa_k P_k(x_k,t)Q_k(x_k,t)$、$\kappa_k>0$。
@@ -88,11 +92,15 @@
     - 前提条件は未確認：$P$、$\tilde{V}$、$TCZ_P$ の定義、降下条件、誤差境界は公開資料で確認できていない。中心式は定理4（臨場感加重）の標準形と同一形であり、定理14が定理4に何を加えるかは公開資料からは読み取れない。したがって定理14を独立した収束・ホメオスタシスの根拠として使わない。定理1・4型の共通仮定（補題0等）を流用する場合は、定理14固有の前提条件ではなく推測であることを明示する。
     - 「全層ホメオスタシス定理」という別名は一次資料で確認できていないため使わない。出典はX投稿のみで揮発性が高く、保存（アーカイブ）は未実施である。投稿が確認できなくなった場合は、名称・中心式も未確認として扱い直す。
 - **定理15：苫米地認知物理エントロピー交換・保存定理**
-    - 定義： $S_{gen} := S_{phys} + \sum_{\alpha>0} w_\alpha H_\alpha$
-    - 結論： $dS_{gen}/dt = \Pi(t) \ge 0$、 $\Pi = 0$ a.e. $\iff$ $S_{gen}$ 一定。認知側の構造化量は $\sum w_\alpha [H_\alpha(t_1)-H_\alpha(t_2)] = [S_{phys}(t_2)-S_{phys}(t_1)] - \int\; \Pi \le S_{phys}(t_2)-S_{phys}(t_1)$ で上から抑えられる。開放系形では $dS_{gen}/dt=\dot{S}_e+\Pi_{gen}$（$\dot{S}_e$ は同一境界を通る正味エントロピー流入率で符号不定、$\Pi_{gen}\ge0$）と書かれる（認知潜在ポテンシャル自由エネルギー理論、2026-09-02）。A6′とVitaliで項別微分を正当化する。交換式A7は仮定であり、経験的発見ではない。
+    - 出典：苫米地英人「認知潜在ポテンシャル自由エネルギー理論」、2026-09-02、https://tomabechi.jp/CognitiveLatentPotentialFreeEnergyTheoryJA.html 第6章（公理）・第7章（定理15の言明・証明）、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.7。四法印論文では証明を省略し、収支を仮定として用いる。
+    - 定義： $S_{gen} := S_{phys} + \sum_{\alpha>0} w_\alpha H_\alpha$。単位はJ/Kに揃え、$w_\alpha$ には換算係数を含ませる約束である。
+    - 公理：A1（抽象度指数集合 $\mathcal{A}\subset[0,\infty)$ は0を含む可算集合、各層 $U_\alpha$ と層別軌道、意味エントロピー汎関数 $H_\alpha$）、A2（各 $H_\alpha(t)$ の絶対連続性）、A5（$S_{phys}$ の絶対連続性）、A6′（$w_\alpha>0$、$\sum w_\alpha H_\alpha(0)<\infty$、導関数級数のa.e.収束と有限部分和族の一様可積分性）、A7（交換式 $S_{phys}'=-\sum w_\alpha h_\alpha+\Pi$、$\Pi\ge0$、開放系形A7-o）。
+    - 結論： $dS_{gen}/dt = \Pi(t) \ge 0$、 $\Pi = 0$ a.e. $\iff$ $S_{gen}$ 一定。認知側の構造化量は $\sum w_\alpha [H_\alpha(t_1)-H_\alpha(t_2)] = [S_{phys}(t_2)-S_{phys}(t_1)] - \int\; \Pi \le S_{phys}(t_2)-S_{phys}(t_1)$ で上から抑えられる。開放系形では $dS_{gen}/dt=\dot{S}_e+\Pi_{gen}$（$\dot{S}_e$ は同一境界を通る正味エントロピー流入率で符号不定、$\Pi_{gen}\ge0$）と書かれる。A6′とVitaliで項別微分を正当化する。交換式A7は仮定であり、経験的発見ではない。
 - **定理16：苫米地自己意識存在・発生定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §7、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.8。
     - 中心式： $SC_{i,h} = \varprojlim K_{i,\alpha}(h) \ne \emptyset$、 $\exists S_{i,h}^* : F_{i,h}(S_{i,h}^*) = S_{i,h}^*$
-    - 存在は位相から、一意性は縮小性 $L<1$ から来る。ただし固定点の存在には連続自己写像 $F_{i,h}$ の存在（層別写像の可換性から逆極限上に誘導されること）も要り、縮小性は逆極限上の完備距離に関する追加仮定である（逆極限は一般に距離化可能とは限らない）。固定点は履歴 $h$ に相対的で、全履歴共通の実体ではない。 $d_{SC}(F^n S_0, S_{i,h}^*) \le L^n d_{SC}(S_0, S_{i,h}^*)$
+    - 条件：最大元をもたない上向き有向な抽象度集合 $\mathfrak{A}_{16}\subset\mathbb{L}\setminus\{\top\}$ の各層に非空コンパクト凸な安定集合 $K_{i,\alpha}(h)$ を置き、層間射影は連続アフィンで整合的、任意の有限層族に整合点が存在する。連続な層別フィードバックが射影と可換で逆極限上の連続自己写像 $F_{i,h}$ を誘導する。
+    - 存在は位相から、一意性は縮小性 $L<1$ から来る。縮小性は逆極限上の完備距離に関する追加仮定である（逆極限は一般に距離化可能とは限らない）。さらに、固定点を「自己意識」と呼ぶには忠実かつ同変な自己表象 $M_{i,h}$（表象関係 $\mathfrak{R}_{i,h}$ と可換性 $M_{i,h}\circ F_{i,h}=F_{i,h}^{Rep}\circ M_{i,h}$）が要り、固定点の存在だけでは自己意識とは呼ばれない。固定点は履歴 $h$ に相対的で、全履歴共通の実体ではない。 $d_{SC}(F^n S_0, S_{i,h}^*) \le L^n d_{SC}(S_0, S_{i,h}^*)$
 - **定理17：未確認**
     - 公開資料に他者認識定理としての定式化なし。
 - **定理18：苫米地内省言語進化定理**
@@ -100,32 +108,44 @@
     - 条件： $I(Z;M_\ell|Y) > 0$、 $H(Z|Y) < \infty$、言語なし方策が空記号で埋め込める、適応度 $F(\ell) = \int_0^T [B(t,\ell)-C(t,\ell)] dt$ で区間 $(\ell_a,\ell_b)$ 上 $\partial_\ell B > \partial_\ell C$
     - 結論： $H(Z|Y,M_\ell) < H(Z|Y)$、 $\Pi_0 \subseteq \Pi_\ell$、 $\partial F/\partial \ell > 0$（区間上）。能力の単調増加には別条件が必要。
 - **定理19：苫米地自由意思定理**
-    - 定義： $\mathcal{F}_i(\alpha) := \sup_{d,\pi} I(G_d;Y_d^\pi|X_d)$
-    - 条件：$\alpha\preceq\beta$ に対し、低抽象度の全問題・方策が同時分布と評価値を保って高抽象度に埋め込める評価値保存単射 $\iota_{\alpha\beta}:\mathfrak{C}_{i,\alpha}\hookrightarrow\mathfrak{C}_{i,\beta}$ の存在、および上限 $\mathcal{F}_i(\alpha)$ の有限性を仮定する。単調性は抽象度そのものからではなく、この埋め込み仮定から出る。
-    - 結論： $\alpha \preceq \beta \Rightarrow \mathcal{F}_i(\alpha) \le \mathcal{F}_i(\beta)$、 $\mathcal{F}_i(0)=\min$、 $\mathcal{F}_i(\top)=\max$。分母条件 $\mathcal{F}_i(\top)>\mathcal{F}_i(0)$ のもとで正規化 $f_i(\alpha) = [\mathcal{F}_i(\alpha)-\mathcal{F}_i(0)]/[\mathcal{F}_i(\top)-\mathcal{F}_i(0)]$ が定義でき、 $f_i(0)=0$、 $f_i(\top)=1$（$\mathcal{F}_i(\top)=\mathcal{F}_i(0)$ のとき正規化は定義できない）。決定論的単射方策で $I(G;Y|X)=H(G|X)$ を達成でき、ランダム性は不要。
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §8。
+    - 定義： $\mathcal{F}_i(\alpha) := \sup_{d\in\mathfrak{D}_{i,\alpha}}\sup_{\pi\in Pol_{i,\alpha}(d)} I_d(G_d;Y_d^\pi|X_d)\in[0,\infty)$。各問題で $G_d$ は有限集合に値を取る離散ゴール確率変数で、$H(G_d|X_d)<\infty$。
+    - 条件：$\alpha\preceq\beta$ に対し、低抽象度の全問題・方策が同時分布と評価値を保って高抽象度に埋め込める評価値保存単射 $\iota_{\alpha\beta}:\mathfrak{C}_{i,\alpha}\hookrightarrow\mathfrak{C}_{i,\beta}$ の存在、およびすべての抽象度で上限 $\mathcal{F}_i(\alpha)$ の有限性を仮定する。単調性は抽象度そのものからではなく、この埋め込み仮定から出る。
+    - 結論： $\alpha \preceq \beta \Rightarrow \mathcal{F}_i(\alpha) \le \mathcal{F}_i(\beta)$、 $\mathcal{F}_i(0)=\min$、 $\mathcal{F}_i(\top)=\max$。分母条件 $\mathcal{F}_i(\top)>\mathcal{F}_i(0)$ のもとで正規化 $f_i(\alpha) = [\mathcal{F}_i(\alpha)-\mathcal{F}_i(0)]/[\mathcal{F}_i(\top)-\mathcal{F}_i(0)]$ が定義でき、 $f_i(0)=0$、 $f_i(\top)=1$（$\mathcal{F}_i(\top)=\mathcal{F}_i(0)$ のとき正規化は定義できない）。決定論的単射方策で $I(G;Y|X)=H(G|X)$ を達成でき、ランダム性は不要（達成には単射性に加えて復号写像の存在が要るが、標準Borel空間では単射性から従う）。物理層の全問題で $H(G_d|X_d)=0$ なら $\mathcal{F}_i(0)=0$。
 - **定理20：苫米地象徴臨場感方向性定理**
-    - 条件20.A、20.Bのもとで $\dot{D} \le -c \|\nabla D\|_M^2 < 0$、 $\langle \dot{x}, du_\sigma \rangle_{M^{-1}} = -\dot{D} > 0$。さらにPL型境界で $D(t) \le D(0)e^{-2\mu c t}$、 $dist(x(t), Z_{u_\sigma}) \to 0$。これは部分情報内の特定LUBへの方向であり、方向の正しさの証明ではない。
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §9。
+    - 条件：$q_\sigma>0$、$K$ はコンパクトな前向き不変集合、$K\setminus Z_{u_\sigma}$ 上で $\nabla D\ne0$、$D_u,V_0,P_\sigma\in C^1$、$s'<0$、$M(x)\succeq\gamma I$ などの前提のもとで、(20.A) $-\langle\nabla D,M\nabla V_0\rangle + \kappa q_\sigma S\langle\nabla D,M\nabla P_\sigma\rangle \le b_0\|\nabla D\|_M^2$（反対成分の上界）、(20.B) $\kappa q_\sigma P_\sigma(-s'(D)) \ge b_0+c$（優越条件）が成り立つ。
+    - 結論：$\dot{D} \le -c \|\nabla D\|_M^2 < 0$、 $\langle \dot{x}, du_\sigma \rangle_{M^{-1}} = -\dot{D} > 0$。さらにPL型境界 $\|\nabla D\|_M^2\ge2\mu D$ と $dist(x,Z_{u_\sigma})\le C\sqrt{D}$ のもとで $D(t) \le D(0)e^{-2\mu c t}$、 $dist(x(t), Z_{u_\sigma}) \le C\sqrt{D(0)}e^{-\mu c t} \to 0$。これは部分情報内の特定LUBへの方向であり、方向の正しさの証明ではない。
 
 ## 定理21から32
 
 - **定理21：苫米地包摂半順序臨場感方向性定理**
-    - 定義： $\tilde{V}_{\mu,p} := V_0 - \kappa p S_{\mu i}$、 $p_{crit} := (1/\kappa m)\max\{\beta, B/r\}$
-    - 結論： $p > p_{crit}$ なら $\tilde{V}_{\mu,p}$ は $U_b$ 内部に一意の最小点 $x_b^*$ を持ち、 $\|x_b^* - x_b\| \le B/c$、 $c = \kappa p m - \beta > 0$、閉ループは $x_b^*$ へ指数収束する。ここで $B$ は背景勾配の bound（$\|\nabla V_0\|\le B$）、$\beta$ は背景Hessianの下界、$m$ は方向的偏りの強さ（$-\nabla^2S_{\mu i}\succeq mI$）、$r$ は球 $U_b$ の半径である。指数収束には、前向き不変な部分準位集合（閉包が $int\,U_b$ に含まれる）から出発し、軌道が $U_b$ 内に留まることが要る。
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §10。
+    - 定義： $S_{\mu i}(x):=\int_{\mathbb{L}_i}K(x,a)\mu_i(da)$、$b:=\bigvee supp\,\mu_i\in\mathbb{L}_i$ を仮定する（有限台、または $\mathbb{L}_i$ が完備部分束なら保証される）。$\tilde{V}_{\mu,p} := V_0 - \kappa p S_{\mu i}$、 $p_{crit} := (1/\kappa m)\max\{\beta, B/r\}$。ここで $p>0$ は定理4の正規化臨場感 $P\in[0,1]$ そのものではなく、象徴増幅と結合強度をまとめた無上限の実効臨場感利得である。
+    - 条件：(r,m)-方向的偏り $\nabla S_{\mu i}(x_b)=0$、$-\nabla^2 S_{\mu i}\succeq mI$、$V_0,S_{\mu i}\in C^2(U_b)$、$\|\nabla V_0\|\le B$、$\nabla^2 V_0\succeq-\beta I$（$B,\beta\ge0$）。
+    - 結論： $p > p_{crit}$ なら $\tilde{V}_{\mu,p}$ は $U_b$ 内部に一意の最小点 $x_b^*$ を持ち、 $\|x_b^* - x_b\| \le B/c$、 $c = \kappa p m - \beta > 0$、移動度行列 $A_b\succeq\gamma I$ のもとで閉ループは $x_b^*$ へ指数収束する。ここで $B$ は背景勾配の bound、$\beta$ は背景Hessianの下界、$m$ は方向的偏りの強さ、$r$ は球 $U_b$ の半径である。指数収束には、前向き不変な部分準位集合 $\Omega_b$（$0<\ell<(c/2)(r-\|x_b^*-x_b\|)^2$）から出発し、軌道が $U_b$ 内に留まることが要る。第4項として、偏向谷への収束と正の自由意思容量の両立も述べられる。
 - **定理22：苫米地高高度LUB臨場感定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §11。
+    - 条件：各段で定理21型の条件（偏り・上界・$p_n>(1/\kappa m_n)\max\{\beta_n,B_n/r_n\}$）を満たし、切替時刻の状態 $x(t_n)$ が次段の不変部分準位集合 $\Omega_n$ に入る可到達性と、十分安定化してから切り替える時間尺度分離（誤差 $\varepsilon_n$ まで待つ十分条件 $T_n\ge\max\{0,(1/\gamma_n c_n)\log(C_n/\varepsilon_n)\}$）を仮定する。$u_\infty$ の存在には $\mathbb{L}$ の有向完備性が要り、「空へ近づく」と言えるのは $\bigvee_n u_n=\top$ の場合に限る。有限段で空に到達しないことは独立の仮定 $\forall n<\infty, u_n\prec\top$ が要る。
     - 更新： $u_{n+1} = u_n \lor v_{n+1}$ により $u_n \preceq u_{n+1}$ であり、厳密上昇 $u_n \prec u_{n+1}$ は $v_{n+1} \npreceq u_n$ のときだけ成り立つ（$v_{n+1} \preceq u_n$ なら $u_{n+1}=u_n$）。段階ごとに指数安定（ただしこれはポテンシャル値の減衰であり、距離の指数評価は追加条件のもとでのみ条件付きで述べられる）、定理19の評価値保存埋め込み仮定のもとで $\mathcal{F}_i(u_n) \le \mathcal{F}_i(u_{n+1})$、 $u_\infty = \lor u_n \preceq \top$。消去ではなく包摂による上昇である。
 - **定理23：諸行無常定理**
-    - 条件23-A：持続的厳密散逸 $\int_{t_1}^{t_2} \Pi_{gen} ds > 0$
-    - 結論：任意の $t_1 < t_2$ について完全状態 $z(t_2) \ne z(t_1)$。条件23-Bのもとで $TCZ_{n+1}^{cl} \ne TCZ_n^{cl}$。有限段で固定しない。
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §12。
+    - 条件23-A：持続的厳密散逸 $\int_{t_1}^{t_2} \Pi_{gen} ds > 0$。前提として、一般化総エントロピーは時間非依存の一価状態汎関数 $\mathcal{S}:\mathcal{Z}\to\mathbb{R}$ で、軌道上で $\mathcal{S}(z(t))=S_{gen}(t)$、$\Pi_{gen}(t)=\Pi(t)$ と同定される（定理15の収支の完全状態関数化）。履歴変数は有限次元の要約に限り、時計座標や全過去軌道のような単調伸長記録は含めない。
+    - 条件23-B：(1) すべての有限段で $u_n\prec\top$ かつ新情報 $v_{n+1}\npreceq u_n$ が供給される、(2) 各更新が定理22の仮定一式を満たし $0<T_n<\infty$、$\sum_n T_n=\infty$、(3) 表象の忠実性と $\delta_n:=\|x_{n+1}^*-x_n^*\|>0$、線分 $[x_n^*,x_{n+1}^*]\subset U_{n+1}$。
+    - 結論：任意の $t_1 < t_2$ について完全状態 $z(t_2) \ne z(t_1)$。条件23-Bと閾値条件 $0\le\theta_{n+1}<(c_{n+1}/2)\delta_n^2$ のもとで $TCZ_{n+1}^{cl} \ne TCZ_n^{cl}$。有限段で固定しない。有限の生存区間では有限版として読む。
 - **定理24：一切皆苦定理**
-    - 条件： $a \prec \top$、条件24-A（空未満では $V_a = 0$ をほぼ至る所で維持する方策なし）、有限コスト方策の存在、最小の達成
-    - 結論： $J_{a,\rho}^*(x,T) > 0$
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §13、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.10。
+    - 条件： $a \prec \top$、条件24-A（空未満では $V_a = 0$ をほぼ至る所で維持する方策なし）、有限コスト方策の存在、最小の達成。$J_{a,\rho}^*(x,T):=\min_\pi\int_T^\infty e^{-\rho(t-T)}V_a(x_{x,T}^\pi(t),t)dt$（$\rho>0$、$T$ は開始時刻）で、軌道上の評価はLebesgue可測とする。
+    - 結論： $J_{a,\rho}^*(x,T) > 0$。最適値達成のもとでは結論は条件24-Aと同値であり、全状態に共通する一様正下界は主張されない。苦の測度には非負の基礎評価 $V_a$ を用い、負値を取りうる定理4の $\tilde{V}$ は用いない。
 - **定理25：諸法無我定理**
-    - 結論： $\lnot \exists S_0 \forall h : F_{i,h}(S_0) = S_0$、 $\forall d \in \mathfrak{D} \; \forall \alpha \in \mathbb{L} : \lnot Atman(d,\alpha)$
-    - 条件：25-Aから25-D、特に履歴感応性と関係的機能完備性25-D。定理16の履歴相対的固定点の存在と両立する。ただし条件25-B（包摂支持の上向き閉性）と25-C（双方向関係とグラフ連結性）は証明で使われておらず、決定条件は履歴感応性25-Aと関係的機能完備性25-Dである。
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §14、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.10。
+    - 結論： $\neg\exists S_0\in\bigcap_{h\in\mathcal{H}}SC_{i,h}\ \forall h: F_{i,h}(S_0)=S_0$、 $\forall d \in \mathfrak{D} \; \forall \alpha \in \mathbb{L} : \lnot Atman(d,\alpha)$
+    - 条件：25-Aは (1) ある $h,h'$ で $S_{i,h}^*\ne S_{i,h'}^*$（履歴感応性）と (2) 自己過程の機能的完備性からなり、第2項は結論の証明には用いない。25-Bは現前支持の非空・上向き閉性（$\top$ を含む、$E_\top=\{\star_\top\}$）、25-Cは双方向縁起関係と連結性、25-Dは全法・全層の関係的機能完備性である。定理16の履歴相対的固定点の存在と両立する。ただし25-B・25-Cは解釈と整合のための条件で証明では使われておらず、決定条件は履歴感応性25-A(1)（縮小性による固定点の一意性と組み合わせる）と関係的機能完備性25-Dである。
 - **定理26：涅槃寂静定理**
+    - 出典：苫米地英人「苫米地四法印定理――ミニマル13定理版」、https://tomabechi.jp/TomabechiFourDharmaSealsMini13JA.html §15、苫米地英人「苫米地認知宇宙論〜仏法数理厳密証明 定理28–32――厳密定式化版」、https://tomabechi.jp/TomabechiTheorems28to32JA.html §3.10。
     - 定義： $\mathcal{N}_\top(T) = \mathcal{B}_{alive} \cap \{x | J_{\top,\rho}^*(x,T) = 0\}$
-    - 条件26-A：全時刻で $\mathcal{N}_\top(T)$ が非空・閉・前向き不変であること、時刻に依らない一様なLyapunov挟み込みと減衰（$c_1,c_2,\lambda$）、$J^*$ を距離で抑える一様な法、全初期対で同時に最適な単一の指定方策 $\pi^\top_0$ の存在を仮定する。零苦集合の存在・安定性そのものは証明されておらず、存在と安定性を仮定すれば接近が従うという構造である。
-    - 結論： $W_\top(x(t),t) \le W_\top(x(T),T)e^{-\lambda(t-T)} \Rightarrow dist(x(t), \mathcal{N}_\top(t)) \to 0$、$x\in\mathcal{B}_{alive}$ の範囲で永久苦滅 $\iff a = \top \land x \in \mathcal{N}_\top(T)$（$\mathcal{N}_\top(T)$ は時刻 $T$ に依存する）。消えるのは $V$ 自体ではなく、最適残余価値 $J^*$ である。 $V \equiv 0$ と読む解釈は、生きたままでは実現不可能として退けられている。
+    - 条件26-A：(1) 前方完全性と $\mathcal{B}_{alive}$ の前向き不変性、(2) 各 $T$ で $\mathcal{N}_\top(T)$ が非空・閉で集合族が前向き不変、(3) 二次挟み込み $c_1 dist(x,\mathcal{N}_\top(t))^2\le W_\top(x,t)\le c_2 dist(x,\mathcal{N}_\top(t))^2$、減衰 $D^+_t W_\top\le-\lambda W_\top$、$0\le J_{\top,\rho}^*(x,t)\le\omega(dist(x,\mathcal{N}_\top(t)))$ を仮定する。指定方策 $\pi^\top_0$ は全初期対で同時に最適な単一のBorel可測Markovフィードバックで、その閉ループは前方完全で $\mathcal{B}_{alive}$ を前向き不変にする。零苦集合の存在・安定性そのものは証明されておらず、存在と安定性を仮定すれば接近が従うという構造である。
+    - 結論： $W_\top(x(t),t) \le W_\top(x(T),T)e^{-\lambda(t-T)}$、$dist(x(t),\mathcal{N}_\top(t))\le\sqrt{W_\top(x(T),T)/c_1}\,e^{-\lambda(t-T)/2}\to0$（距離の指数速度は $\lambda/2$）、$J_{\top,\rho}^*(x(t),t)\to0$、$x\in\mathcal{B}_{alive}$ の範囲で永久苦滅 $\iff a = \top \land x \in \mathcal{N}_\top(T)$（$\mathcal{N}_\top(T)$ は時刻 $T$ に依存する）。消えるのは $V$ 自体ではなく、最適残余価値 $J^*$ である。 $V \equiv 0$ と読む解釈の退けは定理ではなく、解釈接続として述べられている。
 - **定理27：無明起行定理／Ignorance-Conditioned Volitional Formations（$Avijj\bar{a}paccay\bar{a}\ sa\dot{n}kh\bar{a}r\bar{a}$）**
     - 出典：Hideto Tomabechi, "Theorem 27: Ignorance-Conditioned Volitional Formations", 2026-08-09, https://tomabechi.jp/TomabechiAvijjaSankharaEN.html 。快・不快統一定理という名称や報酬予測誤差の式ではない。
     - 定義：型付き操作的無明 $Avijj\bar{a}_{27}(a,x,T) :\iff \lnot PZS(a,x,T) \iff [a\prec\top] \lor [a=\top \land x\notin\mathcal{N}_\top(T)]$。最高抽象度での無明残差は $Ign_{27}(x,t) := W_\top(x,t)$ で、$Ign_{27}=0 \iff x\in\mathcal{N}_\top(t)$、$Ign_{27}>0 \iff Avijj\bar{a}_{27}(\top,x,t)$。
